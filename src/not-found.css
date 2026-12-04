@@ -534,7 +534,7 @@ body.nf-doc {
     top: auto;
     left: auto;
     z-index: 10;
-    margin-top: clamp(36px, 6.5vh, 72px);
+    margin-top: clamp(52px, 8.5vh, 92px);
     margin-bottom: clamp(10px, 1.8vh, 20px);
   }
 
@@ -729,7 +729,7 @@ body.nf-doc {
   }
 
   .nf-brand {
-    margin-top: 40px;
+    margin-top: 56px;
     margin-bottom: 12px;
   }
 
