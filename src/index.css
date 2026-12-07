@@ -1951,6 +1951,49 @@ a.b3d-copy-btn.b3d-cta {
   text-align: center;
 }
 
+/*
+ * Stage 8 Discover — Our Clients sits under the CTAs as a compact strip,
+ * aligned to the proof row width. Block stays bottom-anchored but sits a
+ * little lower so the added strip never reaches the ribbon above.
+ */
+@media (min-width: 821px) and (min-aspect-ratio: 4/5) {
+  .b3d-s9 .b3d-copy-block {
+    bottom: calc(28 * var(--u));
+  }
+
+  .b3d-s9 .b3d-clients-band {
+    max-width: calc(640 * var(--u));
+    margin-top: calc(18 * var(--u));
+    padding-top: calc(12 * var(--u));
+  }
+
+  .b3d-s9 .b3d-clients-header {
+    margin-bottom: calc(8 * var(--u));
+  }
+
+  .b3d-s9 .b3d-clients-strip {
+    border-radius: calc(16 * var(--u));
+    padding: calc(6 * var(--u)) calc(16 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-slot-wrap {
+    min-height: calc(56 * var(--u));
+    padding: calc(4 * var(--u)) calc(16 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-divider {
+    height: calc(34 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-logo-wide {
+    max-height: calc(36 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-logo-emblem {
+    max-height: calc(50 * var(--u));
+  }
+}
+
 @media (max-width: 820px), (max-aspect-ratio: 4/5) {
   .el-stage-shortcut {
     bottom: max(18px, env(safe-area-inset-bottom, 18px));
@@ -2075,6 +2118,37 @@ a.b3d-copy-btn.b3d-cta {
 
   .b3d-clients-band {
     padding-top: calc(16 * var(--u));
+  }
+
+  /* Stage 8 Discover — compact Our Clients strip under the CTAs (bottle sits below it) */
+  .b3d-s9 .b3d-clients-band {
+    margin-top: calc(14 * var(--u));
+    padding-top: calc(10 * var(--u));
+  }
+
+  .b3d-s9 .b3d-clients-header {
+    margin-bottom: calc(6 * var(--u));
+  }
+
+  .b3d-s9 .b3d-clients-strip {
+    padding: calc(6 * var(--u)) calc(6 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-slot-wrap {
+    min-height: calc(42 * var(--u));
+    padding: calc(3 * var(--u)) calc(8 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-divider {
+    height: calc(28 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-logo-wide {
+    max-height: calc(26 * var(--u));
+  }
+
+  .b3d-s9 .b3d-client-logo-emblem {
+    max-height: calc(40 * var(--u));
   }
 
   .b3d-clients-header {

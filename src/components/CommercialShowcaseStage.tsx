@@ -19,6 +19,7 @@ import {
   readLive2DBottlePose,
   type Bottle3DPose,
 } from '../emberleaf/showcase3d';
+import ClientsBand from './ClientsBand';
 import ContactClientsStage from './ContactClientsStage';
 
 interface CommercialShowcaseStageProps {
@@ -474,6 +475,7 @@ export default function CommercialShowcaseStage({
               Sizes &amp; Supply
             </a>
           </div>
+          <ClientsBand loadClients={loadClients} />
         </div>
       </section>
 
@@ -657,8 +659,8 @@ export default function CommercialShowcaseStage({
         </div>
       </section>
 
-      {/* z 29: Stage 11 — Combined Contact Form & 3 Clients Finale (Independent of WebGL) */}
-      <ContactClientsStage ref={s12Ref} loadClients={loadClients} />
+      {/* z 29: Stage 11 — Contact Form Finale (Independent of WebGL) */}
+      <ContactClientsStage ref={s12Ref} />
     </>
   );
 }
