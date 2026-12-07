@@ -16,8 +16,6 @@ bun install
 bun run dev
 ```
 
-App runs at `http://localhost:3000`.
-
 ## Scripts
 
 | Command | Description |
