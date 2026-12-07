@@ -1058,8 +1058,8 @@ export default function App() {
       ) {
         mount3DStage();
       }
-      // Stage 11 (Contact & Clients): defer the 3 client PNGs until visitor nears Contact
-      if (!clientsReadyRef.current && targetP >= 9.2) {
+      // Stage 8 (Discover, Our Clients): defer the 3 client PNGs until visitor reaches Products
+      if (!clientsReadyRef.current && targetP >= 7) {
         clientsReadyRef.current = true;
         setClientsReady(true);
       }

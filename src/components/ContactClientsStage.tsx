@@ -1,5 +1,4 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import { DHARTI_ASSETS } from '../emberleaf/assets';
 import {
   ENQUIRY_CATEGORIES,
   PLANT_EMAIL,
@@ -13,49 +12,14 @@ import {
   type EnquiryFieldErrors,
 } from '../emberleaf/enquiry';
 
-interface ClientLogoItem {
-  id: 'cargill' | 'patanjali' | 'raj-oil-mills';
-  name: string;
-  src: string;
-  sizeClass: string;
-}
-
-const CLIENTS: ReadonlyArray<ClientLogoItem> = [
-  {
-    id: 'cargill',
-    name: 'Cargill',
-    src: DHARTI_ASSETS.clientCargill,
-    sizeClass: 'b3d-client-logo-wide',
-  },
-  {
-    id: 'patanjali',
-    name: 'Patanjali',
-    src: DHARTI_ASSETS.clientPatanjali,
-    sizeClass: 'b3d-client-logo-wide',
-  },
-  {
-    id: 'raj-oil-mills',
-    name: 'Raj Oil Mills Ltd.',
-    src: DHARTI_ASSETS.clientRajOilMills,
-    sizeClass: 'b3d-client-logo-emblem',
-  },
-];
-
-interface ContactClientsStageProps {
-  /** Defer fetching client logo PNGs until visitor nears Contact (keeps cold load light). */
-  loadClients: boolean;
-}
-
-const ContactClientsStage = forwardRef<HTMLElement, ContactClientsStageProps>(
-  function ContactClientsStage({ loadClients }, ref) {
+const ContactClientsStage = forwardRef<HTMLElement>(
+  function ContactClientsStage(_props, ref) {
     const [category, setCategory] = useState<EnquiryCategory>('Home');
     const [name, setName] = useState('');
     const [contact, setContact] = useState('');
     const [message, setMessage] = useState('');
     const [errors, setErrors] = useState<EnquiryFieldErrors>({});
     const [draft, setDraft] = useState<EnquiryDraft | null>(null);
-    const [failedLogos, setFailedLogos] = useState<Record<string, boolean>>({});
-
     const nameInputRef = useRef<HTMLInputElement | null>(null);
     const contactInputRef = useRef<HTMLInputElement | null>(null);
     const reviewHeadingRef = useRef<HTMLHeadingElement | null>(null);
@@ -97,12 +61,12 @@ const ContactClientsStage = forwardRef<HTMLElement, ContactClientsStageProps>(
         id="contact"
         ref={ref}
         className="b3d-overlay b3d-s12"
-        aria-label="Contact Dharti Industries and Our Clients"
+        aria-label="Contact Dharti Industries"
         aria-hidden="true"
       >
         <div className="b3d-contact-scroll">
           <div className="b3d-contact-shell">
-            {/* Upper Band — First: Contact Us */}
+            {/* Contact Us (Our Clients now lives on Stage 8 — Discover) */}
             <div className="b3d-contact-band">
               <div className="b3d-contact-intro">
                 <div className="b3d-kicker">Contact Us · Gondal</div>
@@ -331,40 +295,6 @@ const ContactClientsStage = forwardRef<HTMLElement, ContactClientsStageProps>(
                     </div>
                   </form>
                 )}
-              </div>
-            </div>
-
-            {/* Lower Band — Then: Our 3 Clients (Logos Only, No Descriptions) */}
-            <div className="b3d-clients-band" aria-label="Our Clients">
-              <div className="b3d-clients-header">
-                <span className="b3d-clients-kicker">Our Clients</span>
-              </div>
-
-              <div className="b3d-clients-strip">
-                {CLIENTS.map((client, idx) => (
-                  <div key={client.id} className="b3d-client-slot-wrap">
-                    {idx > 0 ? (
-                      <div className="b3d-client-divider" aria-hidden="true" />
-                    ) : null}
-                    <div className="b3d-client-slot">
-                      {!loadClients || failedLogos[client.id] ? (
-                        <span className="b3d-client-fallback">{client.name}</span>
-                      ) : (
-                        <img
-                          src={client.src}
-                          alt={client.name}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          decoding="async"
-                          className={`b3d-client-logo ${client.sizeClass}`}
-                          onError={() =>
-                            setFailedLogos((prev) => ({ ...prev, [client.id]: true }))
-                          }
-                        />
-                      )}
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
           </div>

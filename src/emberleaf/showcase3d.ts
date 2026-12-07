@@ -195,7 +195,8 @@ const DESKTOP_POSES: Record<7 | 8 | 9 | 10, Bottle3DPose> = {
 
 const PORTRAIT_POSES: Record<7 | 8 | 9 | 10, Bottle3DPose> = {
   7: { x: 0.5, y: 0.75, h: 0.195, rollDeg: 0, pitchDeg: 0 },
-  8: RIGHT_HERO_PORTRAIT,
+  // Stage 8 Discover: sits a touch lower/smaller so the Our Clients strip clears the bottle
+  8: { ...RIGHT_HERO_PORTRAIT, y: 0.85, h: 0.29 },
   // Lift slightly so ~18u air stays above the padded bottom wave on portrait
   9: { x: 0.5, y: 0.64, h: SHOWCASE_PORTRAIT_H, rollDeg: -10, pitchDeg: -10 },
   10: RIGHT_HERO_PORTRAIT,
