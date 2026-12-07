@@ -190,9 +190,6 @@ body {
   border-radius: 50%;
   overflow: hidden;
   line-height: 0;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
   box-shadow: 0 8px 24px rgba(20, 24, 16, 0.22);
   transform: translateZ(0);
   transition: transform 180ms var(--ease-out);

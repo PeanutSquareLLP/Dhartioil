@@ -126,9 +126,6 @@ function resolveActiveNavIndex(progress: number): number {
 const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
   'Hi Dharti, I would like to know more about Bhumi groundnut oil.'
 )}`;
-const WHATSAPP_FAB_SHOW_PROGRESS = 7;
-const WHATSAPP_FAB_HIDE_PROGRESS = 10.12;
-
 const ALL_STAGE_ITEMS: ReadonlyArray<StageItemId> = [
   ...ELEMENT_ORDER,
   'drop',
@@ -175,14 +172,11 @@ export default function App() {
   const drawerLinkRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const mobileChapterRef = useRef<HTMLSpanElement | null>(null);
   const flyingLogoRef = useRef<HTMLAnchorElement | null>(null);
-  const whatsappFabRef = useRef<HTMLAnchorElement | null>(null);
   const heroShortcutRef = useRef<HTMLAnchorElement | null>(null);
   const productsShortcutRef = useRef<HTMLAnchorElement | null>(null);
   const progressRef = useRef<number>(0);
   const commercialSyncRef = useRef<((progress: number, now: number) => void) | null>(null);
   const stage3DSyncRef = useRef<((progress: number, now: number) => void) | null>(null);
-  const lastWhatsappVisible = useRef<boolean | null>(null);
-
   const bgFieldRef = useRef<HTMLDivElement | null>(null);
   const bgProdRef = useRef<HTMLDivElement | null>(null);
   const bgStage7Ref = useRef<HTMLDivElement | null>(null);
@@ -435,26 +429,6 @@ export default function App() {
         // Quiet mobile chapter label yields top-left slot cleanly as the Dharti logo flies in on Stage 7→8
         const labelOpacity = clamp(1 - flightProgress * 2.4, 0, 1);
         mobileChapterRef.current.style.opacity = labelOpacity.toFixed(4);
-      }
-
-      // WhatsApp FAB: appears at Products (Stage 7) and hides cleanly as Contact (Stage 11) enters
-      // so it never overlaps the enquiry controls or client logos on 320px viewports.
-      if (whatsappFabRef.current) {
-        const showT = clamp((p - (WHATSAPP_FAB_SHOW_PROGRESS - 0.08)) / 0.08, 0, 1);
-        const showSmooth = showT * showT * (3 - 2 * showT);
-        const hideT = clamp((p - WHATSAPP_FAB_HIDE_PROGRESS) / 0.28, 0, 1);
-        const hideSmooth = hideT * hideT * (3 - 2 * hideT);
-        const fabO = showSmooth * (1 - hideSmooth);
-        const fabVisible = fabO > 0.02;
-        const fabInteractive =
-          p >= WHATSAPP_FAB_SHOW_PROGRESS && p < WHATSAPP_FAB_HIDE_PROGRESS + 0.08;
-        whatsappFabRef.current.style.opacity = fabO.toFixed(4);
-        whatsappFabRef.current.style.pointerEvents = fabInteractive ? 'auto' : 'none';
-        if (lastWhatsappVisible.current !== fabVisible) {
-          lastWhatsappVisible.current = fabVisible;
-          whatsappFabRef.current.style.visibility = fabVisible ? 'visible' : 'hidden';
-          whatsappFabRef.current.setAttribute('aria-hidden', fabVisible ? 'false' : 'true');
-        }
       }
 
       // Quiet buyer shortcuts on Stage 0 ("View packs") and Stage 7 ("See sizes & supply")
@@ -1528,25 +1502,21 @@ export default function App() {
         ) : null}
       </a>
 
-      {/* WhatsApp chat FAB — visible from Stage 7 (Products) through Stage 10, hidden over Contact */}
+      {/* WhatsApp chat FAB — visible on every stage, from Stage 0 through the last */}
       <a
         id="whatsappFab"
-        ref={whatsappFabRef}
         href={WHATSAPP_HREF}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Dharti on WhatsApp"
-        aria-hidden="true"
       >
-        {productsReady ? (
-          <img
-            src={DHARTI_ASSETS.whatsappFab}
-            alt=""
-            width={56}
-            height={56}
-            decoding="async"
-          />
-        ) : null}
+        <img
+          src={DHARTI_ASSETS.whatsappFab}
+          alt=""
+          width={56}
+          height={56}
+          decoding="async"
+        />
       </a>
 
       {/* Fixed Full-Viewport Editorial Stage */}
