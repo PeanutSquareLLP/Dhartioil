@@ -16,10 +16,7 @@ export default async function AdminCaseStudiesPage() {
         className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-950 dark:text-amber-100"
         role="status"
       >
-        <strong className="font-medium">Deprecated.</strong> Public case studies are static routes under{" "}
-        <code className="rounded bg-background/60 px-1">app/(site)/case-studies/</code> with a curated list in{" "}
-        <code className="rounded bg-background/60 px-1">modules/marketing/site-case-studies.ts</code>. See{" "}
-        <code className="rounded bg-background/60 px-1">modules/marketing/README.md</code>. This admin area is legacy data
+        <strong className="font-medium">Deprecated.</strong> Public marketing routes live under the active theme. This admin area is legacy data
         only.
       </div>
       <div className="flex items-center justify-between gap-4">

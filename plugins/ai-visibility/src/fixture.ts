@@ -7,7 +7,7 @@ export function isVisibilityFixtureMode(env: Record<string, string | undefined> 
   return env.INSIGHTS_FIXTURE === "1" && env.NODE_ENV !== "production";
 }
 
-const RIVALS = ["Zoho CRM", "LeadSquared", "Odoo", "Tally", "SAP Business One", "Salesforce", "Marg ERP"];
+const RIVALS = ["Zoho CRM", "LeadSquared", "ERPNext", "Tally", "SAP Business One", "Salesforce", "Marg ERP"];
 const SOURCES = ["indiamart.com", "g2.com", "capterra.in", "softwaresuggest.com", "reddit.com", "youtube.com", "techjockey.com", "zoho.com", "justdial.com"];
 
 /** Small deterministic PRNG so screenshots don't change between reloads. */

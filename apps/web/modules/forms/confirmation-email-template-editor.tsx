@@ -38,8 +38,8 @@ const PREVIEW_VARS = {
   name: "Jane Doe",
   email: "jane@example.com",
   phone: "+1 555 0100",
-  subject: "Odoo ERP consultation",
-  message: "We are looking for help with inventory and accounting modules.",
+  subject: "Product supply enquiry",
+  message: "We are looking for bulk 15L groundnut oil tins for our kitchen.",
   companyName: "Acme Industries",
 };
 

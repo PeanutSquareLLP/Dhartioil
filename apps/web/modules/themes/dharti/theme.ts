@@ -2,10 +2,12 @@ import type { Metadata, MetadataRoute } from "next";
 import { prisma, PublishStatus } from "@repo/db";
 import type { SiteTheme } from "../types";
 import { dhartiBrand } from "./brand";
+import NotFoundPage from "./site/components/NotFoundPage";
 
 export const dhartiTheme: SiteTheme = {
   id: "dharti",
   brand: dhartiBrand,
+  NotFound: NotFoundPage,
   rootMetadata(baseUrl: string): Metadata {
     return {
       metadataBase: new URL(baseUrl),

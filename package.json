@@ -32,9 +32,5 @@
     "apps/*",
     "packages/*",
     "plugins/*"
-  ],
-  "dependencies": {
-    "@radix-ui/react-popover": "^1.1.15",
-    "sonner": "^2.0.7"
-  }
+  ]
 }
