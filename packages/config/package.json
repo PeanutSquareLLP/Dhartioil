@@ -1,0 +1,9 @@
+{
+  "name": "@repo/config",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "echo \"no-op\"",
+    "check-types": "echo \"no-op\""
+  }
+}

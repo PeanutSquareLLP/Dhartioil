@@ -1,0 +1,184 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "globalEnv": [
+    "NODE_ENV",
+    "CI",
+    "DATABASE_URL",
+    "SEED_ADMIN_EMAIL",
+    "SEED_ADMIN_PASSWORD",
+    "AUTH_SECRET",
+    "NEXTAUTH_SECRET",
+    "AUTH_URL",
+    "NEXT_PUBLIC_SITE_URL",
+    "NEXT_PUBLIC_APP_URL",
+    "SITE_THEME",
+    "BING_SITE_VERIFICATION",
+    "GOOGLE_SITE_VERIFICATION",
+    "YANDEX_SITE_VERIFICATION",
+    "INDEXNOW_KEY",
+    "SITE_URL",
+    "VERCEL_URL",
+    "OPENAI_API_KEY",
+    "OPENAI_MODEL",
+    "OPENAI_IMAGE_MODEL",
+    "OPENAI_BASE_URL",
+    "LLM_DEFAULT_PROVIDER",
+    "LLM_DEFAULT_MODEL",
+    "LLM_CUSTOM_BASE_URL",
+    "LLM_CUSTOM_API_KEY",
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_BASE_URL",
+    "OPENROUTER_HTTP_REFERER",
+    "OPENROUTER_APP_TITLE",
+    "MOONSHOT_API_KEY",
+    "MOONSHOT_BASE_URL",
+    "ZHIPU_API_KEY",
+    "ZHIPU_BASE_URL",
+    "XAI_API_KEY",
+    "XAI_BASE_URL",
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "GEMINI_BASE_URL",
+    "GOOGLE_API_KEY",
+    "GOOGLE_GENERATIVE_AI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "TAVILY_API_KEY",
+    "SERPAPI_KEY",
+    "YOUTUBE_API_KEY",
+    "APIFY_API_KEY",
+    "FIRECRAWL_API_KEY",
+    "HEYGEN_API_KEY",
+    "HEYGEN_AVATAR_ID",
+    "HEYGEN_VOICE_ID",
+    "ELEVENLABS_API_KEY",
+    "RUNWAYML_API_KEY",
+    "CLOUDINARY_URL",
+    "META_APP_ID",
+    "META_APP_SECRET",
+    "META_ACCESS_TOKEN",
+    "META_IG_USER_ID",
+    "YOUTUBE_CLIENT_ID",
+    "YOUTUBE_CLIENT_SECRET",
+    "YOUTUBE_REFRESH_TOKEN",
+    "TIKTOK_CLIENT_KEY",
+    "TIKTOK_CLIENT_SECRET",
+    "AYRSHARE_API_KEY",
+    "SMM_ENCRYPTION_KEY",
+    "SMM_INTEGRATION_SMOKE",
+    "CRON_SECRET",
+    "ZERNIO_API_KEY",
+    "DATABASE_URL_TEST",
+    "PLAYWRIGHT_BASE_URL",
+    "E2E_BLOG_RUNNER",
+    "E2E_OPENROUTER_MODEL",
+    "ADMIN_ALERT_EMAIL",
+    "RESEND_API_KEY",
+    "RESEND_FROM",
+    "BLOG_RUNNER_GEO_HINT"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "lint": {
+      "dependsOn": [
+        "^lint"
+      ]
+    },
+    "check-types": {
+      "dependsOn": [
+        "^check-types"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "web#dev": {
+      "dependsOn": ["@repo/db#db:generate"],
+      "cache": false,
+      "persistent": true
+    },
+    "web#build": {
+      "dependsOn": ["@repo/db#db:generate"]
+    },
+    "db:generate": {
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        "src/generated/prisma-client/**"
+      ]
+    },
+    "db:migrate": {
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
+    },
+    "db:deploy": {
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
+    },
+    "db:reset": {
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
+    },
+    "db:push": {
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
+    },
+    "db:seed": {
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+    "test:e2e": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": false,
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ]
+    }
+  }
+}

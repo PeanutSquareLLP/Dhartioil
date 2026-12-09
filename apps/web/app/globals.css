@@ -1,0 +1,2748 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* TipTap placeholder (empty paragraph) */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: hsl(var(--muted-foreground));
+}
+
+/*
+ * Post / TipTap inline images — layout via data-ps-* on <img>.
+ * Kept in plain CSS with quoted attribute selectors so values like "1x1" never appear
+ * unquoted (Tailwind arbitrary variants generated invalid CSS from those).
+ */
+.ps-post-content-images img {
+  display: block;
+  max-width: 100%;
+}
+
+.ps-post-content-images img[data-ps-align="left"] {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.ps-post-content-images img[data-ps-align="center"] {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ps-post-content-images img[data-ps-align="right"] {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.ps-post-content-images img[data-ps-width="wide"] {
+  max-width: 56rem;
+}
+
+.ps-post-content-images img[data-ps-width="full"] {
+  width: 100%;
+  max-width: none;
+}
+
+.ps-post-content-images img[data-ps-shape="rounded"] {
+  border-radius: 1rem;
+}
+
+.ps-post-content-images img[data-ps-aspect="square"],
+.ps-post-content-images img[data-ps-aspect="1x1"] {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+.ps-post-content-images img[data-ps-aspect="four-three"],
+.ps-post-content-images img[data-ps-aspect="4x3"] {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+.ps-post-content-images img[data-ps-aspect="sixteen-nine"],
+.ps-post-content-images img[data-ps-aspect="16x9"] {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+/* Partner strip: contain width — no pseudo-elements past the row (they caused horizontal scroll). */
+.peanutsquare-theme-root .section-partner {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.peanutsquare-theme-root .partner-wrap {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.peanutsquare-theme-root .partner-wrap .partner-headline {
+  position: relative;
+  z-index: 3;
+  width: max-content;
+  max-width: 100%;
+  background-color: var(--body, #edecec);
+  padding: 6px 8px 6px 0;
+  box-shadow:
+    18px 0 36px -14px rgba(237, 236, 236, 0.95),
+    10px 0 24px -10px rgba(24, 24, 27, 0.06);
+}
+
+/* Soft blend into marquee (stays within headline box — no vw bleed) */
+.peanutsquare-theme-root .partner-wrap .partner-headline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 48px;
+  background: linear-gradient(90deg, var(--body, #edecec) 0%, rgba(237, 236, 236, 0) 100%);
+  pointer-events: none;
+}
+
+.peanutsquare-theme-root .partner-wrap .infiniteSlide_tech_main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden !important;
+}
+
+
+/* Benefits: Lucide icons + Design-Led card reflow (no text/image overlap) */
+.peanutsquare-theme-root .benefits-progress-inner .benefits-progress-item .benefits-progress-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--neutral-500);
+}
+
+.peanutsquare-theme-root .benefits-progress-inner .benefits-progress-item .benefits-progress-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.peanutsquare-theme-root .benefits-step-inner .step-item .benefits-step-lucide-icon {
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .benefits-step-inner .step-item .benefits-step-lucide-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.peanutsquare-theme-root .benefits-design--lucide .benefits-design-inner {
+  margin-right: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+  text-align: right;
+}
+
+.peanutsquare-theme-root .benefits-design--lucide .content {
+  width: 100% !important;
+  max-width: 32rem !important;
+  margin-top: 0 !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  text-align: left;
+  position: relative !important;
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .benefits-design--lucide .content {
+    max-width: 100% !important;
+  }
+}
+
+/* Process section: Lucide chevrons in Swiper nav (theme targeted .icon font-size) */
+.peanutsquare-theme-root .group-btn-slider .nav-prev-swiper .process-nav-icon,
+.peanutsquare-theme-root .group-btn-slider .nav-next-swiper .process-nav-icon {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+
+  .peanutsquare-theme-root .group-btn-slider .nav-prev-swiper .process-nav-icon,
+  .peanutsquare-theme-root .group-btn-slider .nav-next-swiper .process-nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Featured works: Lucide arrow in “View Project” (theme targeted .icon font-size) */
+.peanutsquare-theme-root .featured-works-item .image .view-project .featured-works-view-icon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .featured-works-item .image .view-project .featured-works-view-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* FAQs: Lucide plus/minus in circular trigger (theme used span::before/::after for icomoon bars) */
+.peanutsquare-theme-root .accordion-asked .accordion-button span.faqs-accordion-trigger-icon::before,
+.peanutsquare-theme-root .accordion-asked .accordion-button span.faqs-accordion-trigger-icon::after {
+  display: none !important;
+}
+
+.peanutsquare-theme-root .accordion-asked .accordion-button span.faqs-accordion-trigger-icon svg {
+  flex-shrink: 0;
+  color: var(--white);
+}
+
+/* Lucide inside theme .icon boxes */
+.peanutsquare-theme-root .features-item .icon svg,
+.peanutsquare-theme-root .section-contact .contact-item .icon svg,
+.peanutsquare-theme-root .list-text.type-check li .icon svg {
+  flex-shrink: 0;
+}
+
+/* Statistic slider: black pill + white chevrons (theme default was light grey pill) */
+.peanutsquare-theme-root .section-statistic .swiper-progressbar .nav-prev-swiper,
+.peanutsquare-theme-root .section-statistic .swiper-progressbar .nav-next-swiper {
+  color: #fff;
+  background:
+    linear-gradient(0deg, #18181b, #18181b),
+    radial-gradient(62.56% 62.56% at 28.14% -10.42%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%);
+  box-shadow:
+    0px -3px 0px 0px #080808 inset,
+    0px 1px 0px 0px rgba(255, 255, 255, 0.22) inset,
+    0px 2.77px 2.21px 0px rgba(0, 0, 0, 0.12),
+    0px 3px 3px 0px rgba(0, 0, 0, 0.14);
+}
+
+.peanutsquare-theme-root .section-statistic .swiper-progressbar .nav-prev-swiper::before,
+.peanutsquare-theme-root .section-statistic .swiper-progressbar .nav-next-swiper::before {
+  display: none;
+}
+
+.peanutsquare-theme-root .section-statistic .swiper-progressbar .nav-prev-swiper:hover,
+.peanutsquare-theme-root .section-statistic .swiper-progressbar .nav-next-swiper:hover {
+  color: #fff;
+  background:
+    linear-gradient(0deg, #27272a, #27272a),
+    radial-gradient(62.56% 62.56% at 28.14% -10.42%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Statistic slider: linear bar fills over autoplay duration, then JS advances slide */
+@keyframes ps-statistic-autoplay-progress {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.peanutsquare-theme-root .section-statistic .swiper-progressbar .progress-fill.statistic-progress-fill-autoplay {
+  transition: none;
+  animation-name: ps-statistic-autoplay-progress;
+  animation-duration: var(--ps-stat-autoplay-ms, 5000ms);
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* Partner marquee right-edge fade removed */
+
+/* Services accordion (#accordion-services): Radix data-state — full black open card, grey closed (no ::before slide) */
+.peanutsquare-theme-root #accordion-services .accordion-faq_item .accordion-action::before {
+  display: none !important;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="closed"] {
+  background-color: var(--neutral-100);
+  box-shadow:
+    0 7.77px 16px 0 rgba(0, 0, 0, 0.059),
+    0 3px 3px 0 rgba(0, 0, 0, 0.102),
+    0 -8px 0 0 rgba(0, 0, 0, 0.051) inset,
+    0 4px 0 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="closed"] .accordion-title {
+  color: var(--secondary);
+  font-size: 36px;
+  line-height: 48px;
+  letter-spacing: -0.01em;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="closed"] .accordion-title br {
+  display: none;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] {
+  background-color: #58394f !important;
+  box-shadow:
+    0 7.77px 16px 0 rgba(0, 0, 0, 0.2),
+    0 3px 3px 0 rgba(0, 0, 0, 0.15),
+    0 -8px 0 0 rgba(0, 0, 0, 0.25) inset,
+    0 4px 0 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .accordion-title {
+  color: #fff;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .accordion-title br {
+  display: block;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .accordion-title .num {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .accordion-content .text {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 18px !important;
+  line-height: 28px !important;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .list-tags a.tags-item,
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .list-tags a {
+  color: #ffffff !important;
+  background-color: #00a09d !important;
+  background: #00a09d !important;
+  border-color: #00a09d !important;
+}
+
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .list-tags a:hover,
+.peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .list-tags a.tags-item:hover {
+  color: #ffffff !important;
+  background-color: #00a09d !important;
+  background: #00a09d !important;
+  border-color: #00a09d !important;
+}
+
+@media (max-width: 767px) {
+
+  .peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="closed"] .accordion-title,
+  .peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .accordion-title {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .peanutsquare-theme-root #accordion-services .accordion-faq_item[data-state="open"] .accordion-content .text {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+}
+
+/*-- Offcanvas Mobile Menu --*/
+
+/*-- Menu Link Typography --*/
+.mb-menu-link {
+  transition: all 0.3s ease;
+  font-weight: 600;
+  position: relative;
+  width: 100% !important;
+  text-align: right !important;
+  overflow: hidden;
+  font-size: 40px;
+  line-height: 53px;
+  display: block !important;
+  text-decoration: none;
+  color: #fff;
+}
+
+.mb-menu-link .text {
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 576px) {
+  .mb-menu-link:hover .text {
+    color: #0072bc;
+    /* Hover brand color */
+  }
+}
+
+/*-- Submenu Dropdown --*/
+.nav-ul-mb {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  width: 100% !important;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-ul-mb li {
+  width: 100% !important;
+  text-align: right !important;
+  overflow: hidden;
+}
+
+.nav-ul-mb .has-sub-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  width: 100% !important;
+}
+
+.nav-ul-mb .has-sub-menu .mb-menu-link {
+  position: relative;
+}
+
+.nav-ul-mb .has-sub-menu .mb-menu-link .ic {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  display: flex;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.nav-ul-mb .has-sub-menu .mb-menu-link:not(.collapsed) {
+  margin-bottom: 5px;
+}
+
+.nav-ul-mb .has-sub-menu .mb-menu-link:not(.collapsed) .ic {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.nav-ul-mb .has-sub-menu .sub-nav-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-ul-mb .has-sub-menu .sub-nav-menu a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 18px;
+  text-align: right !important;
+  display: block !important;
+}
+
+.nav-ul-mb .has-sub-menu .sub-nav-menu a:hover {
+  color: #fff;
+}
+
+/*-- Basic Collapse State --*/
+.collapse:not(.show) {
+  display: none;
+}
+
+/*-- Offcanvas Side Drawer (right-to-left slide) --*/
+
+/* Backdrop overlay */
+.offcanvas-menu {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background-color: rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(3px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+  /* Override scoped CSS top: 100% */
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 100vh !important;
+  width: 100vw !important;
+}
+
+.offcanvas-menu.show {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  top: 0 !important;
+}
+
+/* White panel — slides in from right */
+.offcanvas-menu .offcanvas-content {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 85vw !important;
+  max-width: 340px !important;
+  height: 100vh !important;
+  background-color: #ffffff !important;
+  box-shadow: -4px 0 32px rgba(0, 0, 0, 0.18) !important;
+  transform: translateX(100%) !important;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.offcanvas-menu.show .offcanvas-content {
+  transform: translateX(0) !important;
+}
+
+/* Remove the .container wrapper constraint inside the panel */
+.offcanvas-menu .offcanvas-content .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  height: 100% !important;
+}
+
+.offcanvas-menu .offcanvas-content_wrapin {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100% !important;
+  padding: 20px 24px 32px !important;
+  gap: 0 !important;
+  background: transparent !important;
+}
+
+/* Header row: logo + X */
+.offcanvas-menu .canvas_head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  margin-bottom: 16px !important;
+}
+
+/* Nav list area */
+.offcanvas-menu .canvas_center {
+  flex: 1 1 auto !important;
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* ALL .item wrappers: always visible, no stagger animation */
+.offcanvas-menu .nav-ul-mb .item {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+  display: flex !important;
+  width: 100% !important;
+  justify-content: flex-start !important;
+}
+
+/* Custom mobile drawer navigation overrides */
+.peanutsquare-theme-root .offcanvas-menu .nav-ul-mb {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-items: stretch !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .nav-ul-mb li {
+  text-align: left !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .mb-menu-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  text-align: left !important;
+  padding: 10px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+/* Force the color of the span.text inside .mb-menu-link */
+.peanutsquare-theme-root .offcanvas-menu .mb-menu-link .text {
+  color: #1e293b !important;
+  /* slate-800 */
+  font-size: 20px !important;
+  line-height: 28px !important;
+  font-weight: 600 !important;
+  transition: color 0.2s ease !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .mb-menu-link:hover .text {
+  color: var(--brand) !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .has-sub-menu {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Force collapse containers to be visible and expanded when active, and hidden when collapsed */
+.peanutsquare-theme-root .offcanvas-menu .collapse:not(.show) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .collapse.show {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .sub-nav-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 8px 0 8px 16px !important;
+  border-left: 1px solid #e2e8f0 !important;
+  /* Left accent line for nested structure */
+  margin-top: 4px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .sub-nav-menu a,
+.peanutsquare-theme-root .offcanvas-menu .sub-nav-menu button,
+.peanutsquare-theme-root .offcanvas-menu .sub-nav-link {
+  color: #475569 !important;
+  /* slate-600 */
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  transition: color 0.2s ease !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.peanutsquare-theme-root .offcanvas-menu .sub-nav-menu a:hover,
+.peanutsquare-theme-root .offcanvas-menu .sub-nav-menu button:hover,
+.peanutsquare-theme-root .offcanvas-menu .sub-nav-link:hover {
+  color: var(--brand) !important;
+}
+
+/* Hide the old theme carets since we render new Lucide carets in JSX */
+.peanutsquare-theme-root .offcanvas-menu .mb-menu-link .ic {
+  display: none !important;
+}
+
+
+
+
+/* Fix text overlap in About Us section due to two-line heading */
+.peanutsquare-theme-root .section-about-us .heading-section {
+  margin-bottom: 60px !important;
+}
+
+/* Utilities */
+.overflow-hidden {
+  overflow: hidden !important;
+}
+
+/*
+ * Theme scroll-animation override:
+ * The template's effectFade / fadeUp / fadeRotateX / fadeZoom classes start
+ * at opacity:0 and are revealed by the theme's main.js IntersectionObserver.
+ * Since Next.js pages do not load that vanilla-JS bundle, we force them
+ * visible here so content is never hidden.
+ */
+.peanutsquare-theme-root .effectFade,
+.peanutsquare-theme-root .effectFade.fadeUp,
+.peanutsquare-theme-root .effectFade.fadeZoom,
+.peanutsquare-theme-root .effectFade.fadeRotateX {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* Force the premium brand color globally across all Peanutsquare theme elements */
+.peanutsquare-theme-root {
+  --brand: #0072bc !important;
+}
+
+.peanutsquare-theme-root .progressbar-line .progressbar-inner {
+  box-shadow: 0px 2px 12px 0px #0072bc !important;
+}
+
+/* Custom reusable class for accordion gradient background */
+.peanutsquare-theme-root .accordion-custom-bg .accordion-action:not(.collapsed)::before {
+  background: linear-gradient(to right, #0072bc, #005a96) !important;
+  box-shadow: 0px -8px 0px 0px #005a96 inset, 0px 4px 0px 0px rgba(255, 255, 255, 0.3019607843) inset, 0px 7.77px 2.21px 0px rgba(0, 0, 0, 0.0588235294), 0px 3px 3px 0px rgba(0, 0, 0, 0.1019607843) !important;
+}
+
+/* Green background for tags inside the custom accordion */
+.peanutsquare-theme-root .accordion-custom-bg .list-tags .tags-item {
+  background-color: #00A09D !important;
+  border-color: #00A09D !important;
+  color: #ffffff !important;
+}
+
+.peanutsquare-theme-root .accordion-custom-bg .list-tags .tags-item:hover {
+  background-color: #00A09D !important;
+  border-color: #00A09D !important;
+}
+
+/* Service card CTA arrow — black pill, white icon */
+.peanutsquare-theme-root .accordion-custom-bg .odoo-service-cta {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #fff !important;
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000 !important;
+  text-decoration: none;
+  font-size: 30px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 6px;
+}
+
+.peanutsquare-theme-root .accordion-custom-bg .odoo-service-cta:hover {
+  transform: scale(1.1);
+  background-color: #f4f4f5 !important;
+}
+
+
+
+/* Centered hero lead copy (max 800px) — Odoo / marketing heroes */
+.peanutsquare-theme-root .hero-lead-text,
+.peanutsquare-theme-root .hero-content p.text,
+.peanutsquare-theme-root .section-hero p.text {
+  max-width: 800px;
+  margin-top: 24px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 19px !important;
+  line-height: 28px !important;
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .hero-lead-text,
+  .peanutsquare-theme-root .hero-content p.text,
+  .peanutsquare-theme-root .section-hero p.text {
+    font-size: 15px !important;
+    line-height: 22px !important;
+  }
+}
+
+/* Heading section description sub-point copy */
+.peanutsquare-theme-root .heading-section + p.text,
+.peanutsquare-theme-root .section-services .top p.text {
+  font-size: 18px !important;
+  line-height: 28px !important;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .heading-section + p.text,
+  .peanutsquare-theme-root .section-services .top p.text {
+    font-size: 15px !important;
+    line-height: 22px !important;
+  }
+}
+
+/* Single Service Pages Content Body Paragraphs & Bullet Lists */
+.peanutsquare-theme-root .section-services-single p {
+  font-size: 18px !important;
+  line-height: 28px !important;
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .section-services-single p {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+}
+
+/* Services Accordion Description (Odoo Services modules list) */
+.peanutsquare-theme-root .accordion-faq_item.style-1 .accordion-content .content .text {
+  font-size: 18px !important;
+  line-height: 28px !important;
+  color: #e4e4e7 !important; /* Neutral-200 for dark section background */
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .accordion-faq_item.style-1 .accordion-content .content .text {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+}
+
+/* FAQ section questions */
+.peanutsquare-theme-root .accordion-asked .accordion-button {
+  font-size: 21px !important;
+  line-height: 30px !important;
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .accordion-asked .accordion-button {
+    font-size: 17px !important;
+    line-height: 24px !important;
+  }
+}
+
+/* FAQ section answers */
+.peanutsquare-theme-root .accordion-asked .accordion-body {
+  font-size: 18px !important;
+  line-height: 28px !important;
+  color: #4b5563 !important; /* Neutral-600 */
+}
+
+.dark .peanutsquare-theme-root .accordion-asked .accordion-body {
+  color: #d1d5db !important; /* Neutral-300 */
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .accordion-asked .accordion-body {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+}
+
+
+/* LinkedIn icon color */
+.peanutsquare-theme-root .tf-social .social-item svg {
+  fill: #0A66C2 !important;
+}
+
+/* Pricing toggle: override orange/red to brand purple */
+html body .peanutsquare-theme-root .tf-switch-check:checked {
+  background: linear-gradient(180deg, #0072bc 0%, #3390d0 100%) !important;
+  box-shadow:
+    0px 3.44px 5.57px 0px rgba(0, 0, 0, 0.086),
+    0px 22.91px 37.08px 0px rgba(0, 114, 188, 0.165),
+    0px 76px 123px 0px rgba(0, 114, 188, 0.051),
+    0px 5.05px 8.18px 0px rgba(0, 114, 188, 0.102),
+    0px 16.98px 27.47px 0px rgba(0, 114, 188, 0.047),
+    0px 56px 83px 0px rgba(0, 114, 188, 0.251),
+    0px 14px 34px 0px rgba(0, 114, 188, 0.251),
+    0px 1px 2px 0px rgba(0, 114, 188, 0.4) !important;
+}
+
+/* Enterprise pricing card: brand purple background */
+html body .peanutsquare-theme-root .pricing-item.style-black {
+  background: radial-gradient(62.56% 62.56% at 28.14% -10.42%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%), linear-gradient(0deg, #0072bc, #0072bc) !important;
+  box-shadow: 0px -8px 0px 0px #005a96 inset, 0px 4px 0px 0px rgba(255, 255, 255, 0.3) inset, 0px 7.77px 2.21px 0px rgba(0, 0, 0, 0.06), 0px 3px 3px 0px rgba(0, 0, 0, 0.1) !important;
+}
+
+html body .peanutsquare-theme-root .pricing-item.style-black .top .icon,
+html body .peanutsquare-theme-root .pricing-item.style-black .top .text,
+html body .peanutsquare-theme-root .pricing-item.style-black .heading .price-number,
+html body .peanutsquare-theme-root .pricing-item.style-black .heading .price-per,
+html body .peanutsquare-theme-root .pricing-item.style-black .content .title,
+html body .peanutsquare-theme-root .pricing-item.style-black .content .text,
+html body .peanutsquare-theme-root .pricing-item.style-black .content .list-text li,
+html body .peanutsquare-theme-root .pricing-item.style-black .content .list-text li .icon {
+  color: #fff !important;
+}
+
+html body .peanutsquare-theme-root .pricing-item.style-black .top .line,
+html body .peanutsquare-theme-root .pricing-item.style-black .line {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+html body .peanutsquare-theme-root .pricing-item.style-black .content .list-text li .icon {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html body .peanutsquare-theme-root .pricing-item.style-black .tf-btn {
+  background-color: #fff !important;
+  color: #0072bc !important;
+  border-color: #fff !important;
+}
+
+html body .peanutsquare-theme-root .pricing-item.style-black .tf-btn:hover {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: #0072bc !important;
+}
+
+/* FAQ plus icon: override black to brand purple */
+html body .peanutsquare-theme-root .accordion-asked .accordion-button span {
+  background: linear-gradient(0deg, #0072bc, #0072bc), radial-gradient(62.56% 62.56% at 28.14% -10.42%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%) !important;
+  box-shadow: 0px -3px 0px 0px #005a96 inset, 0px 1px 0px 0px rgba(255, 255, 255, 0.3) inset, 0px 2.77px 2.21px 0px rgba(0, 0, 0, 0.12), 0px 3px 3px 0px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Global hero section styles (applies to all pages except v2) */
+.peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) {
+  padding-top: 60px !important;
+  padding-bottom: 40px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  min-height: auto !important;
+  display: flex;
+  align-items: flex-start;
+}
+
+.peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) .hero-image {
+  inset: 0 !important;
+  border-radius: 0 !important;
+}
+
+.peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) .content-wrap {
+  padding: 0 !important;
+}
+
+.peanutsquare-theme-root .section-hero.hero-section-home .hero-section-home__container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   MOBILE HERO CLEAR-HEADER FIX
+   Root cause: vendor .tf-header has margin-bottom:-104px at ≤991px,
+   causing the header to overlap the next section by 104px.
+   ALL hero section types must therefore use section-level padding-top
+   ≥ 115px at mobile so content clears the header.
+   ============================================================ */
+
+/* v1 + home hero — section-level padding (content-wrap is padding:0) */
+@media (max-width: 991px) {
+  .peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) {
+    padding-top: 150px !important;
+    padding-bottom: 30px !important;
+    min-height: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) {
+    padding-top: 140px !important;
+  }
+}
+
+/* Service Detail pages (section-hero.v2.service-hero) */
+.peanutsquare-theme-root .section-hero.service-hero {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.peanutsquare-theme-root .section-hero.service-hero .hero-image {
+  inset: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Desktop: content-wrap handles its own top spacing */
+.peanutsquare-theme-root .section-hero.service-hero .content-wrap {
+  padding-top: 80px !important;
+}
+
+/* Mobile: switch to section-level padding (like v1/home), reset content-wrap */
+@media (max-width: 991px) {
+  .peanutsquare-theme-root .section-hero.service-hero {
+    padding-top: 150px !important;
+    padding-bottom: 30px !important;
+    min-height: auto !important;
+  }
+  .peanutsquare-theme-root .section-hero.service-hero .content-wrap {
+    padding-top: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .peanutsquare-theme-root .section-hero.service-hero {
+    padding-top: 140px !important;
+  }
+}
+
+/* Case study detail pages (section-hero.v2 without service-hero class)
+   Their CSS modules set content-wrap padding-top:100px which is only marginally
+   clear of the -104px header overlap. Fix with section-level padding on mobile. */
+@media (max-width: 991px) {
+  .peanutsquare-theme-root .section-hero.v2:not(.service-hero) {
+    padding-top: 150px !important;
+    min-height: auto !important;
+  }
+  .peanutsquare-theme-root .section-hero.v2:not(.service-hero) .content-wrap {
+    padding-top: 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .peanutsquare-theme-root .section-hero.v2:not(.service-hero) {
+    padding-top: 140px !important;
+  }
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-card {
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 24px !important;
+  padding: 32px 24px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04) !important;
+  width: 100% !important;
+  max-width: 580px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 991px) {
+  .peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-card {
+    margin-top: 40px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-card {
+    padding: 40px !important;
+  }
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-card .card-title {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #111 !important;
+  margin-bottom: 20px !important;
+  text-align: left !important;
+}
+
+@media (min-width: 768px) {
+  .peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-card .card-title {
+    font-size: 26px !important;
+    margin-bottom: 24px !important;
+  }
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  position: relative !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form__row {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0 20px !important;
+}
+
+@media (min-width: 768px) {
+  .peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-group {
+  margin-bottom: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form__row .form-group {
+  margin-bottom: 20px !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-label {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+  margin-bottom: 4px !important;
+  text-align: left !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-input {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15) !important;
+  border-radius: 0 !important;
+  padding: 8px 0 !important;
+  width: 100% !important;
+  font-size: 15px !important;
+  color: #111 !important;
+  outline: none !important;
+  transition: border-color 0.3s ease !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-input:focus {
+  border-bottom-color: #0052ff !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-submit-btn {
+  background: #0072bc !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 99px !important;
+  padding: 16px 32px !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  margin-top: 4px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-submit-btn:hover {
+  background: #005a96 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(0, 114, 188, 0.2) !important;
+}
+
+/* Override theme default `form textarea { height: 150px; resize: vertical }` */
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form textarea.form-textarea,
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .consultation-form__message {
+  height: 35px !important;
+  min-height: 35px !important;
+  max-height: 35px !important;
+  padding: 8px 0 !important;
+  line-height: 1.25 !important;
+  border-radius: 0 !important;
+  resize: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  vertical-align: top !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-submit-btn:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .hero-form-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .hero-form-feedback {
+  font-size: 14px !important;
+  margin-bottom: 12px !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .hero-form-feedback--success {
+  background: #ecfdf5 !important;
+  color: #065f46 !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .hero-form-feedback--error {
+  background: #fef2f2 !important;
+  color: #991b1b !important;
+}
+
+.peanutsquare-theme-root .form-inline-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.peanutsquare-theme-root .form-inline-alert__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.peanutsquare-theme-root .form-inline-alert__message {
+  flex: 1;
+  margin: 0;
+  font-weight: 500;
+}
+
+.peanutsquare-theme-root .form-inline-alert__dismiss {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  opacity: 0.65;
+  cursor: pointer;
+  padding: 2px;
+  color: inherit;
+}
+
+.peanutsquare-theme-root .form-inline-alert--error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.peanutsquare-theme-root .form-field-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-group--invalid .form-input,
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-form .form-group--invalid .form-textarea {
+  border-color: #f87171 !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-card__body {
+  position: relative !important;
+  min-height: 280px !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 280px !important;
+  padding: 8px 0 4px !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__icon-badge {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 50% !important;
+  background: #0072bc !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 8px 24px rgba(0, 114, 188, 0.25) !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__arrow-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__arrow-wrap--animated {
+  animation: consultation-arrow-nudge 1.8s ease-in-out 0.5s infinite !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__arrow {
+  width: 28px !important;
+  height: 28px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__title {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  color: #111 !important;
+  margin: 0 0 10px !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__message {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: #52525b !important;
+  margin: 0 !important;
+  max-width: 320px !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__reset {
+  margin-top: 24px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #0072bc !important;
+  cursor: pointer !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  transition: color 0.2s ease !important;
+}
+
+.peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__reset:hover {
+  color: #005a96 !important;
+}
+
+@keyframes consultation-arrow-nudge {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peanutsquare-theme-root :is(.hero-section-home, .section-contact) .consultation-success__arrow-wrap--animated {
+    animation: none !important;
+  }
+}
+
+@keyframes ps-form-alert-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-toast-host {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+  width: min(420px, calc(100vw - 32px));
+}
+
+.slide-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #a7f3d0;
+  background: #ffffff;
+  color: #065f46;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.06);
+  will-change: transform, opacity;
+}
+
+.slide-toast__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #059669;
+}
+
+.slide-toast__message {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.slide-toast__dismiss {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #047857;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .slide-toast-host {
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    right: max(12px, env(safe-area-inset-left, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    width: auto;
+  }
+}
+
+.peanutsquare-theme-root .form-contact .contact-form-feedback {
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.peanutsquare-theme-root .form-contact .contact-form-feedback--success {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.peanutsquare-theme-root .form-contact .contact-form-feedback--error {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.peanutsquare-theme-root .form-contact .contact-form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Invisible reCAPTCHA host — widget runs on submit without showing a checkbox. */
+.contact-form-recaptcha-host {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.peanutsquare-theme-root .form-contact .contact-form-recaptcha-notice {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #71717a;
+}
+
+.peanutsquare-theme-root .form-contact .contact-form-recaptcha-notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Hide floating reCAPTCHA badge; required disclosure text is shown on contact forms. */
+.grecaptcha-badge {
+  visibility: hidden !important;
+}
+
+.peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left {
+  text-align: left !important;
+  max-width: 100% !important;
+}
+
+/* Force badge (.sub) visible on ALL hero types and ALL screen sizes.
+   The vendor theme hides .sub at mobile breakpoints by default — these
+   overrides guarantee it always renders as inline-flex regardless. */
+.peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) .sub {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  justify-content: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 991px) {
+  .peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) .sub {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) .sub {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .peanutsquare-theme-root :is(.section-hero.v1, .section-hero.hero-section-home) .sub {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    white-space: normal !important;
+  }
+}
+
+/* Keep home-page specific left-alignment overrides */
+.peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .sub {
+  justify-content: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .title {
+  text-align: left !important;
+  font-size: 72px !important;
+  line-height: 72px !important;
+  letter-spacing: -0.03em !important;
+}
+
+@media (max-width: 991px) {
+  .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .title {
+    font-size: 56px !important;
+    line-height: 60px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .title {
+    font-size: 40px !important;
+    line-height: 48px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .title {
+    font-size: 34px !important;
+    line-height: 42px !important;
+  }
+}
+
+.peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .title2 {
+  justify-content: flex-start !important;
+}
+
+.peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .text {
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+.peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .bot-btns {
+  justify-content: flex-start !important;
+}
+
+/* Global brand color overrides for all buttons and theme assets (high specificity & matching consultation form effect) */
+html body .peanutsquare-theme-root .tf-btn {
+  background: #0072bc !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 99px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: none !important;
+}
+
+html body .peanutsquare-theme-root .tf-btn:hover {
+  background: #005a96 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(0, 114, 188, 0.2) !important;
+}
+
+html body .peanutsquare-theme-root .social-item {
+  background: #0072bc !important;
+  color: #fff !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+  box-shadow: none !important;
+}
+
+html body .peanutsquare-theme-root .social-item:hover {
+  background: #005a96 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(0, 114, 188, 0.2) !important;
+}
+
+html body .peanutsquare-theme-root .tf-btn-2 {
+  transition: all 0.3s ease !important;
+}
+
+html body .peanutsquare-theme-root .tf-btn-2:hover {
+  background: #005a96 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(0, 114, 188, 0.2) !important;
+  border-color: transparent !important;
+}
+
+/* Careers Apply Now / Submit Application — always brand purple (theme .tf-btn-2 is gray by default) */
+html body .peanutsquare-theme-root .tf-btn-2.careers-apply-btn,
+html body .peanutsquare-theme-root a.tf-btn-2.careers-apply-btn,
+html body .peanutsquare-theme-root button.tf-btn-2.careers-apply-btn {
+  background-color: #0072bc !important;
+  background: #0072bc !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-color: #0072bc !important;
+  box-shadow: 0 8px 20px rgba(0, 114, 188, 0.15) !important;
+}
+
+html body .peanutsquare-theme-root .tf-btn-2.careers-apply-btn:hover:not(:disabled),
+html body .peanutsquare-theme-root a.tf-btn-2.careers-apply-btn:hover,
+html body .peanutsquare-theme-root button.tf-btn-2.careers-apply-btn:hover:not(:disabled) {
+  background-color: #005a96 !important;
+  background: #005a96 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(0, 114, 188, 0.22) !important;
+}
+
+html body .peanutsquare-theme-root button.tf-btn-2.careers-apply-btn:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* Careers — shared section surface (open roles + apply page) */
+html body .peanutsquare-theme-root .section-open-positions,
+html body .peanutsquare-theme-root .section-careers-apply {
+  background: #fafafa !important;
+  padding: 50px 0 120px;
+  border-radius: 40px;
+  margin-left: 16px;
+  margin-right: 16px;
+  overflow: hidden;
+}
+
+html body .peanutsquare-theme-root .section-careers-apply {
+  min-height: min(100vh, 1200px);
+}
+
+html body .peanutsquare-theme-root .section-careers-apply .careers-apply-panel,
+html body .peanutsquare-theme-root .section-open-positions .careers-job-card {
+  background: #ffffff !important;
+  border: 1px solid #e8e8e8;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.02);
+  margin-left: 16px;
+  margin-right: 16px;
+  padding: 50px 0 120px;
+  overflow: hidden;
+}
+
+.careers-apply-panel {
+  background-color: #fff;
+  padding: 30px 40px !important;
+  border-radius: 25px;
+  border: 1px solid #b795ae !important;
+}
+
+html body .peanutsquare-theme-root .section-careers-apply .careers-apply-panel {
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+  padding: clamp(28px, 4vw, 48px);
+}
+
+/* Department filter pills — white default, purple when selected (override gray .tf-btn-2) */
+html body .peanutsquare-theme-root .tf-btn-2.careers-dept-btn {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  border: 1px solid #e8e8e8 !important;
+  box-shadow: none !important;
+}
+
+html body .peanutsquare-theme-root .tf-btn-2.careers-dept-btn:hover {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #0072bc !important;
+  border-color: #0072bc !important;
+  transform: none !important;
+  box-shadow: 0 4px 12px rgba(0, 114, 188, 0.1) !important;
+}
+
+html body .peanutsquare-theme-root .tf-btn-2.careers-dept-btn.careers-dept-btn--active,
+html body .peanutsquare-theme-root .tf-btn-2.careers-dept-btn.careers-dept-btn--active:hover {
+  background-color: #0072bc !important;
+  background: #0072bc !important;
+  color: #ffffff !important;
+  border-color: #0072bc !important;
+  box-shadow: 0 8px 20px rgba(0, 114, 188, 0.15) !important;
+  transform: none !important;
+}
+
+/* Job description / requirements block — match dept badge tint, not second gray */
+html body .peanutsquare-theme-root .careers-apply-job-summary {
+  background: rgba(0, 114, 188, 0.06) !important;
+  border: 1px solid rgba(0, 114, 188, 0.12);
+  border-radius: 16px;
+}
+
+/* Force capsule badges (subheadings and subtitles) to use #0072bc instead of blue */
+html body .peanutsquare-theme-root .heading-section .heading-sub,
+html body .peanutsquare-theme-root .section-hero .content-wrap .sub,
+html body .peanutsquare-theme-root .sub {
+  color: #0072bc !important;
+}
+
+/* Force the dot/icon inside the subheading badges to be #0072bc */
+html body .peanutsquare-theme-root .heading-section .heading-sub::before {
+  background-color: #0072bc !important;
+}
+
+/* Force sparkle SVG path inside hero badge to be #0072bc */
+html body .peanutsquare-theme-root .section-hero .content-wrap .sub svg path,
+html body .peanutsquare-theme-root .sub svg path {
+  fill: #0072bc !important;
+}
+
+/* Force 'Available Worldwide' badge styles in About Us section */
+html body .peanutsquare-theme-root .section-about-us .col-left .sub {
+  background-color: #0072bc !important;
+  background: #0072bc !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+/* Force the dot inside 'Available Worldwide' to be white */
+html body .peanutsquare-theme-root .section-about-us .col-left .sub .dot {
+  background-color: #ffffff !important;
+}
+
+/* Force the ripple animation to be white with opacity */
+html body .peanutsquare-theme-root .section-about-us .col-left .sub .dot::before {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Reduce spacing between Services section and Featured Works section */
+html body .peanutsquare-theme-root .section-services {
+  padding-bottom: 0px !important;
+}
+
+html body .peanutsquare-theme-root .section-featured-works {
+  margin-top: -50px !important;
+}
+
+@media (max-width: 1439px) {
+  html body .peanutsquare-theme-root .section-services {
+    padding-bottom: 0px !important;
+  }
+
+  html body .peanutsquare-theme-root .section-featured-works {
+    margin-top: -35px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  html body .peanutsquare-theme-root .section-services {
+    padding-bottom: 0px !important;
+  }
+
+  html body .peanutsquare-theme-root .section-featured-works {
+    margin-top: -20px !important;
+  }
+
+  .careers-apply-panel {
+    margin-top: 86px !important;
+  }
+}
+
+/* Force Process Section card icons to use #0072bc brand color instead of red/orange */
+html body .peanutsquare-theme-root .process-card .icon {
+  background: linear-gradient(180deg, #0072bc 0%, #005a96 100%) !important;
+  box-shadow: 0px 3.44px 5.57px 0px rgba(0, 0, 0, 0.08),
+    0px 22.91px 37.08px 0px rgba(0, 114, 188, 0.16),
+    0px 76px 123px 0px rgba(0, 114, 188, 0.05),
+    0px 5.05px 8.18px 0px rgba(0, 114, 188, 0.1),
+    0px 16.98px 27.47px 0px rgba(0, 114, 188, 0.05),
+    0px 56px 83px 0px rgba(0, 114, 188, 0.25),
+    0px 14px 34px 0px rgba(0, 114, 188, 0.25),
+    0px 1px 2px 0px rgba(0, 114, 188, 0.4),
+    0px -3px 0px 0px rgba(0, 0, 0, 0.06) inset,
+    0px 1px 0px 0px rgba(255, 255, 255, 0.6) inset !important;
+  margin-bottom: 32px !important;
+}
+
+/* Process card layout fixes: reduce height and ensure consistent bottom tag placement */
+html body .peanutsquare-theme-root .process-card {
+  height: 100% !important;
+}
+
+html body .peanutsquare-theme-root .process-card .content {
+  margin-bottom: 32px !important;
+}
+
+html body .peanutsquare-theme-root .process-card .bot {
+  margin-top: auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+}
+
+/* Force Features Section card icons to use #0072bc brand color instead of black */
+html body .peanutsquare-theme-root .features-item .icon {
+  background: linear-gradient(180deg, #0072bc 0%, #005a96 100%) !important;
+  box-shadow: 0px -3px 0px 0px rgba(0, 0, 0, 0.25) inset,
+    0px 1px 0px 0px rgba(255, 255, 255, 0.3) inset,
+    0px 2.77px 2.21px 0px rgba(0, 114, 188, 0.12),
+    0px 3px 3px 0px rgba(0, 114, 188, 0.14),
+    0px 12.52px 10.02px 0px rgba(0, 114, 188, 0.05),
+    0px 22.34px 17.87px 0px rgba(0, 114, 188, 0.05),
+    0px 41.78px 33.42px 0px rgba(0, 114, 188, 0.15),
+    0px 100px 80px 0px rgba(0, 114, 188, 0.15) !important;
+}
+
+/* Force Features Section center logo box to use #0072bc brand color and remove orange shadow */
+html body .peanutsquare-theme-root .features-center {
+  background: linear-gradient(180deg, #0072bc 0%, #005a96 100%) !important;
+  box-shadow: 0px -3px 0px 0px rgba(0, 0, 0, 0.05) inset,
+    0px 1px 0px 0px rgba(255, 255, 255, 0.6) inset,
+    0px 3.44px 5.57px 0px rgba(0, 0, 0, 0.08),
+    0px 22.91px 37.08px 0px rgba(0, 114, 188, 0.16),
+    0px 76px 123px 0px rgba(0, 114, 188, 0.05),
+    0px 5.05px 8.18px 0px rgba(0, 114, 188, 0.1),
+    0px 16.98px 27.47px 0px rgba(0, 114, 188, 0.05),
+    0px 56px 83px 0px rgba(0, 114, 188, 0.25),
+    0px 14px 34px 0px rgba(0, 114, 188, 0.25),
+    0px 1px 2px 0px rgba(0, 114, 188, 0.4) !important;
+}
+
+/* Force dark-themed subheading badges (style-1) to have a white background */
+html body .peanutsquare-theme-root .heading-section .heading-sub.style-1 {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  box-shadow: 0px 3px 3px 0px rgba(0, 0, 0, 0.14),
+    0px -3px 0px 0px #e9e9e9 inset,
+    0px 1px 0px 0px rgba(255, 255, 255, 0.69) inset !important;
+}
+
+/* Force Team card role descriptions to be white instead of global purple brand override */
+html body .peanutsquare-theme-root .team-item .sub,
+html body .peanutsquare-theme-root .team-item.style-1 .sub {
+  color: #ffffff !important;
+  opacity: 0.8 !important;
+}
+
+/* Force Hero title-icon pill/box to use #0072bc brand color instead of orange/red */
+html body .peanutsquare-theme-root .section-hero .content-wrap .title-icon .box {
+  background: linear-gradient(180deg, #0072bc 0%, #3390d0 100%) !important;
+  box-shadow:
+    0px 3.44px 5.57px 0px rgba(0, 0, 0, 0.086),
+    0px 22.91px 37.08px 0px rgba(0, 114, 188, 0.165),
+    0px 76px 123px 0px rgba(0, 114, 188, 0.051),
+    0px 5.05px 8.18px 0px rgba(0, 114, 188, 0.102),
+    0px 16.98px 27.47px 0px rgba(0, 114, 188, 0.047),
+    0px 56px 83px 0px rgba(0, 114, 188, 0.251),
+    0px 14px 34px 0px rgba(0, 114, 188, 0.251),
+    0px 1px 2px 0px rgba(0, 114, 188, 0.4) !important;
+}
+
+/* Reduce spacing between tag badge, main title, and sub text in section headings */
+html body .peanutsquare-theme-root .heading-section .heading-sub {
+  margin-bottom: 12px !important;
+}
+
+html body .peanutsquare-theme-root .heading-section.mb-48 {
+  margin-bottom: 16px !important;
+}
+
+html body .peanutsquare-theme-root .heading-section .heading-title {
+  margin-bottom: 12px !important;
+}
+
+/* Custom CTA Button styling to override default buttons with vibrant teal color */
+html body .peanutsquare-theme-root .cta-btn-custom {
+  background-color: #017E84 !important;
+  border-color: #017E84 !important;
+  color: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+
+html body .peanutsquare-theme-root .cta-btn-custom:hover {
+  background-color: #015F64 !important;
+  border-color: #015F64 !important;
+  color: #ffffff !important;
+}
+
+/* Force Swiper navigation buttons (prev/next arrows) to use #0072bc brand purple on hover */
+html body .peanutsquare-theme-root .group-btn-slider .nav-prev-swiper::before,
+html body .peanutsquare-theme-root .group-btn-slider .nav-next-swiper::before {
+  background: linear-gradient(0deg, #0072bc, #0072bc), radial-gradient(62.56% 62.56% at 28.14% -10.42%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%) !important;
+  box-shadow: 0px -3px 0px 0px #005a96 inset, 0px 1px 0px 0px rgba(255, 255, 255, 0.3) inset !important;
+}
+
+/* Homepage multi-step popup (portal renders on body — do not scope under .peanutsquare-theme-root)
+   z-index scale: header 1000, offcanvas 9999, popup overlay 10000, popup modal 10001 */
+.home-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 114, 188, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.home-popup-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 10001;
+  width: min(720px, calc(100vw - 24px));
+  max-height: min(92vh, 860px);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-body, inherit);
+}
+
+.home-popup-modal__close {
+  align-items: center;
+  background: rgba(0, 114, 188, 0.1);
+  border: 0;
+  border-radius: 999px;
+  color: #0072bc;
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  position: absolute;
+  right: 11px;
+  top: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 30px;
+  z-index: 2;
+}
+
+.home-popup-modal__close:hover {
+  background: rgba(0, 114, 188, 0.18);
+  color: #005a96;
+}
+
+.home-popup-modal__close:focus-visible {
+  outline: 2px solid rgba(0, 114, 188, 0.35);
+  outline-offset: 2px;
+}
+
+.home-popup-modal .home-popup-modal__inner {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 860px);
+}
+
+.home-popup-modal__header {
+  padding: 24px 48px 0 24px;
+  text-align: left;
+}
+
+.home-popup-modal__title {
+  color: #1a1a1a;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 12px;
+}
+
+.home-popup-modal__description {
+  color: #5f5f5f;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.home-popup-modal__body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 24px 8px;
+}
+
+.home-popup-modal__footer {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 24px 24px;
+  border-top: 1px solid rgba(0, 114, 188, 0.12);
+}
+
+.home-popup-modal__error {
+  color: #b42318;
+  font-size: 0.875rem;
+  margin: 0 24px 8px;
+}
+
+.home-popup-progress__track {
+  background: rgba(0, 114, 188, 0.12);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.home-popup-progress__bar {
+  background: linear-gradient(90deg, #0072bc, #8d5f82);
+  border-radius: 999px;
+  height: 100%;
+  transition: width 0.28s ease;
+}
+
+.home-popup-progress__label {
+  color: #0072bc;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+.home-popup-options {
+  display: grid;
+  gap: 12px;
+}
+
+.home-popup-options--cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.home-popup-options--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-popup-options--cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+
+  .home-popup-options--cols-2,
+  .home-popup-options--cols-3,
+  .home-popup-options--cols-4,
+  .home-popup-options--cols-many {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 641px) {
+  .home-popup-options--cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-popup-options--cols-many {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.home-popup-option {
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(0, 114, 188, 0.15);
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: 8px;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.home-popup-option:hover {
+  border-color: rgba(0, 114, 188, 0.45);
+  transform: translateY(-1px);
+}
+
+.home-popup-option--active {
+  background: rgba(0, 114, 188, 0.08);
+  border-color: #0072bc;
+  box-shadow: 0 0 0 1px rgba(0, 114, 188, 0.2);
+}
+
+.home-popup-option--text {
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 14px 16px;
+}
+
+.home-popup-option--text .home-popup-option__label {
+  font-size: 0.9375rem;
+  padding: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.home-popup-option__label {
+  color: #2b2b2b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0 4px 4px;
+}
+
+.home-popup-final {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-popup-final__fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .home-popup-final__fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-popup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home-popup-field label {
+  color: #3f3f3f;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.home-popup-field input {
+  background: #fff;
+  border: 1px solid rgba(0, 114, 188, 0.22);
+  border-radius: 10px;
+  color: #1a1a1a;
+  font-size: 0.9375rem;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.home-popup-field input:focus {
+  border-color: #0072bc;
+  outline: 2px solid rgba(0, 114, 188, 0.15);
+  outline-offset: 0;
+}
+
+.home-popup-field__error {
+  color: #b42318;
+  font-size: 0.75rem;
+}
+
+.home-popup-consent {
+  align-items: flex-start;
+  color: #3f3f3f;
+  display: flex;
+  font-size: 0.875rem;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.home-popup-consent input {
+  accent-color: #0072bc;
+  margin-top: 3px;
+}
+
+.home-popup-nav {
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  min-width: 120px;
+  padding: 12px 20px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.home-popup-nav:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.home-popup-nav--secondary {
+  background: transparent;
+  border: 1px solid rgba(0, 114, 188, 0.25);
+  color: #0072bc;
+}
+
+.home-popup-nav--primary {
+  background: #0072bc;
+  border: 1px solid #0072bc;
+  color: #fff;
+  margin-left: auto;
+}
+
+.home-popup-nav--primary:hover:not(:disabled) {
+  background: #005a96;
+  border-color: #005a96;
+}
+
+.home-popup-success {
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.home-popup-success__icon {
+  align-items: center;
+  background: rgba(0, 114, 188, 0.12);
+  border-radius: 999px;
+  color: #0072bc;
+  display: inline-flex;
+  height: 56px;
+  justify-content: center;
+  margin-bottom: 16px;
+  width: 56px;
+}
+
+.home-popup-success__title {
+  color: #1a1a1a;
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.home-popup-success__message {
+  color: #5f5f5f;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.home-popup-honeypot {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Force contact info page box-contact-item icons to use #0072bc brand color instead of black */
+html body .peanutsquare-theme-root .box-contact-item .icon {
+  background: linear-gradient(0deg, #0072bc, #0072bc), radial-gradient(62.56% 62.56% at 28.14% -10.42%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%) !important;
+  box-shadow: 0px -3px 0px 0px #005a96 inset, 0px 1px 0px 0px rgba(255, 255, 255, 0.3) inset, 0px 2.77px 2.21px 0px rgba(0, 0, 0, 0.1215686275), 0px 3px 3px 0px rgba(0, 0, 0, 0.1411764706), 0px 12.52px 10.02px 0px rgba(0, 0, 0, 0.1333333333), 0px 22.34px 17.87px 0px rgba(0, 0, 0, 0.1411764706), 0px 41.78px 33.42px 0px rgba(0, 0, 0, 0.1490196078), 0px 100px 80px 0px rgba(0, 0, 0, 0.1490196078) !important;
+}
+
+/* Prevent horizontal overflow scroll while preserving position:sticky functionality */
+html,
+body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  -ms-overflow-style: none !important;
+  /* IE and Edge */
+  scrollbar-width: none !important;
+  /* Firefox */
+}
+
+.peanutsquare-theme-root {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* Hide scrollbars globally across all browsers while maintaining scroll functionality */
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Fix mobile offcanvas menu vertical centering and scrolling when sub-menus expand */
+.peanutsquare-theme-root .offcanvas-menu .canvas_center {
+  justify-content: flex-start !important;
+  padding-top: 10px !important;
+  padding-bottom: 20px !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+}
+
+/* Reduce gap between main menu items in responsive mobile drawer */
+.peanutsquare-theme-root .offcanvas-menu .nav-ul-mb {
+  gap: 12px !important;
+}
+.peanutsquare-theme-root .offcanvas-menu .nav-ul-mb .mb-menu-link {
+  font-size: 28px !important;
+  line-height: 38px !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+/* Prevent background scrolling when mobile menu is open */
+html.overflow-hidden,
+body.overflow-hidden {
+  overflow-y: hidden !important;
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+/* Center hero section texts and badge/strip on mobile viewports */
+@media (max-width: 767px) {
+  html body .peanutsquare-theme-root .section-hero .content-wrap,
+  html body .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  
+  html body .peanutsquare-theme-root .section-hero .content-wrap .sub,
+  html body .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .sub {
+    justify-content: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 15px !important;
+  }
+  
+  html body .peanutsquare-theme-root .section-hero .content-wrap .title,
+  html body .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .title,
+  html body .peanutsquare-theme-root .section-hero .content-wrap p.text,
+  html body .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .text {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  
+  html body .peanutsquare-theme-root .section-hero .content-wrap .bot-btns,
+  html body .peanutsquare-theme-root .section-hero.hero-section-home .content-wrap.text-left .bot-btns {
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+}
+
+/* Center all section headings (badge/sub-heading and main title) on mobile viewports */
+@media (max-width: 767px) {
+  html body .peanutsquare-theme-root .heading-section {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  html body .peanutsquare-theme-root .heading-section .heading-sub {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 20px !important;
+  }
+  
+  html body .peanutsquare-theme-root .heading-section .heading-title {
+    text-align: center !important;
+  }
+}
+
+/* ─── SAS Blog Rich Content & Single Post Styles (Zero-FOUC) ─── */
+.sas-sidebar-title-link:hover {
+  color: #0072bc !important;
+}
+
+.sas-module-link:hover,
+.sas-toc-sidebar-link:hover {
+  background-color: #f7eef6 !important;
+  border-color: rgba(0, 114, 188, 0.2) !important;
+  color: #0072bc !important;
+}
+
+/* Hide inline RankMath TOC so only sidebar TOC appears */
+.sas-article-rich-content .wp-block-rank-math-toc-block,
+.sas-article-rich-content #rank-math-toc {
+  display: none !important;
+}
+
+/* Rich Article Content Styles */
+.sas-article-rich-content {
+  font-size: 1.0625rem;
+  line-height: 1.82;
+  color: #334155;
+}
+.sas-article-rich-content p {
+  margin-bottom: 1.5rem;
+  color: #334155;
+  font-size: 1.0625rem;
+  line-height: 1.82;
+}
+.sas-article-rich-content h2 {
+  font-size: clamp(22px, 2.4vw, 28px) !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  margin-top: 2.75rem !important;
+  margin-bottom: 1.15rem !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.3 !important;
+  padding-left: 14px !important;
+  border-left: 4px solid #0072bc !important;
+}
+.sas-article-rich-content h3 {
+  font-size: clamp(18px, 1.9vw, 22px) !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem !important;
+  line-height: 1.35 !important;
+}
+.sas-article-rich-content h4,
+.sas-article-rich-content h5 {
+  font-size: 17.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin-top: 1.75rem !important;
+  margin-bottom: 0.6rem !important;
+}
+.sas-article-rich-content strong,
+.sas-article-rich-content b {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+/* Custom Card Styling for Article Lists */
+.sas-article-rich-content ul.wp-block-list,
+.sas-article-rich-content ul,
+.sas-article-rich-content ol {
+  list-style: none !important;
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin-top: 1rem !important;
+  margin-bottom: 2rem !important;
+}
+.sas-article-rich-content ul li,
+.sas-article-rich-content ol li,
+.sas-article-rich-content ul.wp-block-list li {
+  position: relative !important;
+  padding: 14px 18px 14px 44px !important;
+  margin-bottom: 12px !important;
+  background-color: #fdf8fc !important;
+  border: 1.5px solid rgba(0, 114, 188, 0.12) !important;
+  border-radius: 14px !important;
+  font-size: 15px !important;
+  color: #334155 !important;
+  line-height: 1.65 !important;
+  box-shadow: 0 2px 8px rgba(0, 114, 188, 0.03) !important;
+}
+.sas-article-rich-content ul li::before,
+.sas-article-rich-content ul.wp-block-list li::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 14px !important;
+  top: 16px !important;
+  width: 18px !important;
+  height: 18px !important;
+  background-color: #00a99d !important;
+  border-radius: 50% !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-size: 11px 11px !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.sas-article-rich-content a {
+  color: #0072bc !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+.sas-article-rich-content a:hover {
+  color: #4a2d42 !important;
+}
+.sas-article-rich-content hr {
+  margin: 2.5rem 0 !important;
+  border: 0 !important;
+  border-top: 1.5px solid rgba(0, 114, 188, 0.12) !important;
+}
+
+/* Image Blocks */
+.sas-article-rich-content figure.wp-block-image {
+  margin: 2.25rem 0 !important;
+  padding: 10px !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(0, 114, 188, 0.14) !important;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.07) !important;
+}
+.sas-article-rich-content figure.wp-block-image img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  border-radius: 14px !important;
+  max-height: 480px !important;
+  object-fit: contain !important;
+  background: #f8fafc !important;
+}
+
+/* Responsive Tables */
+.sas-article-rich-content figure.wp-block-table {
+  margin: 2.25rem 0 !important;
+  overflow-x: auto !important;
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(0, 114, 188, 0.14) !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+}
+.sas-article-rich-content table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 14.5px !important;
+}
+.sas-article-rich-content table th {
+  background-color: #0072bc !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  padding: 13px 18px !important;
+  border-bottom: 1px solid rgba(0, 114, 188, 0.2) !important;
+  text-align: left !important;
+  letter-spacing: 0.01em !important;
+}
+.sas-article-rich-content table td {
+  padding: 13px 18px !important;
+  border-bottom: 1px solid rgba(0, 114, 188, 0.08) !important;
+  color: #334155 !important;
+}
+.sas-article-rich-content table tr:nth-child(even) td {
+  background-color: #faf6fa !important;
+}
+.sas-article-rich-content table tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* RankMath FAQ Cards */
+.sas-article-rich-content .rank-math-block,
+.sas-article-rich-content #rank-math-faq {
+  margin: 2.5rem 0 !important;
+}
+.sas-article-rich-content .rank-math-list {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+.sas-article-rich-content .rank-math-list-item {
+  background-color: #ffffff !important;
+  border: 1.5px solid rgba(0, 114, 188, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 22px 26px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03) !important;
+  list-style: none !important;
+}
+.sas-article-rich-content .rank-math-question {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin-bottom: 10px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+.sas-article-rich-content .rank-math-question strong {
+  color: #0f172a !important;
+}
+.sas-article-rich-content .rank-math-answer p {
+  margin-bottom: 0 !important;
+  font-size: 14.5px !important;
+  color: #475569 !important;
+  line-height: 1.65 !important;
+}
+
+/* Placement Ad Banner Styling */
+.sas-article-rich-content div[class*="peanu-test-placement"] {
+  margin: 2.5rem 0 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  border: 1.5px solid rgba(0, 114, 188, 0.14) !important;
+  box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08) !important;
+}
+.sas-article-rich-content div[class*="peanu-test-placement"] img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  border-radius: 18px !important;
+}
+
+/* ==========================================================================
+   Critical Knowledge Documentation Typography (Prevents FOUC on hard reload)
+   ========================================================================== */
+.knowledge-rich-content {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #334155;
+  width: 100%;
+}
+
+.knowledge-rich-content p {
+  margin-top: 0 !important;
+  margin-bottom: 1.6rem !important;
+  line-height: 1.9 !important;
+  font-size: 1.15rem !important;
+  color: #334155 !important;
+}
+
+.knowledge-rich-content strong,
+.knowledge-rich-content b {
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.knowledge-rich-content h1,
+.knowledge-rich-content h2,
+.knowledge-rich-content h3,
+.knowledge-rich-content h4 {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  scroll-margin-top: 100px !important;
+}
+
+.knowledge-rich-content h2 {
+  font-size: 1.85rem !important;
+  margin-top: 2.85rem !important;
+  margin-bottom: 1.25rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+.knowledge-rich-content h3,
+.knowledge-rich-content .doc-subheading {
+  font-size: 1.45rem !important;
+  margin-top: 2.25rem !important;
+  margin-bottom: 1rem !important;
+  font-weight: 750 !important;
+}
+
+.knowledge-rich-content h4 {
+  font-size: 1.25rem !important;
+  margin-top: 1.75rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.knowledge-rich-content ul,
+.knowledge-rich-content ol {
+  margin-top: 0 !important;
+  margin-bottom: 1.75rem !important;
+  padding-left: 1.75rem !important;
+}
+
+.knowledge-rich-content li {
+  margin-bottom: 0.65rem !important;
+  font-size: 1.125rem !important;
+  line-height: 1.85 !important;
+  color: #334155 !important;
+}
+
+.knowledge-rich-content img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  margin: 1.75rem 0 1rem 0 !important;
+  display: block !important;
+}
+
+.knowledge-rich-content figure {
+  margin: 2rem 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+.knowledge-rich-content figure img {
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.knowledge-rich-content .doc-step-heading {
+  margin-top: 3rem !important;
+  margin-bottom: 1.25rem !important;
+  padding: 18px 24px !important;
+  background: linear-gradient(135deg, #fdf8fc 0%, #ffffff 100%) !important;
+  border: 1px solid rgba(0, 114, 188, 0.16) !important;
+  border-left: 5px solid #0072bc !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px -4px rgba(0, 114, 188, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  scroll-margin-top: 110px !important;
+}
+
+.knowledge-rich-content .doc-step-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.knowledge-rich-content .doc-step-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #0072bc !important;
+  color: #ffffff !important;
+  font-size: 0.75rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  padding: 5px 12px !important;
+  border-radius: 7px !important;
+  text-transform: uppercase !important;
+}
+
+.knowledge-rich-content .doc-step-title {
+  font-size: 1.7rem !important;
+  font-weight: 750 !important;
+  color: #0f172a !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+}

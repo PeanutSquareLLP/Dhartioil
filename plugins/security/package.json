@@ -1,0 +1,20 @@
+{
+  "name": "@peanutsquare/plugin-security",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Request firewall: IP allow/block lists, country rules, rate limits, bad-bot blocking, security headers and a blocked-request log. Settings-driven, no site-specific code.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/index.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "typescript": "5.9.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@peanutsquare/plugin-google-jobs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Google for Jobs: schema.org JobPosting JSON-LD for job pages, sitemap entries, and optional Google Indexing API notifications. Settings-driven, no runtime dependencies.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "typescript": "5.9.2"
+  }
+}

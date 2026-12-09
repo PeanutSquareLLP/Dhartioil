@@ -1,0 +1,21 @@
+{
+  "name": "@peanutsquare/plugin-zernio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zernio social publishing: connect channels (Google Business Profile, Instagram, LinkedIn, Facebook, YouTube, X, TikTok, Pinterest, Threads and more) and schedule posts. Settings-driven, API key stored in plugin settings.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/index.ts",
+    "./platforms": "./src/platforms.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "typescript": "5.9.2"
+  }
+}

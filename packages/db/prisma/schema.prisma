@@ -1,0 +1,741 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma-client"
+  binaryTargets = ["native"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PublishStatus {
+  DRAFT
+  PENDING
+  PRIVATE
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PostRevisionKind {
+  AUTOSAVE
+  MANUAL
+}
+
+enum RbacAction {
+  view
+  create
+  update
+  delete
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  role          Role      @default(USER)
+  isActive      Boolean   @default(true)
+  rbacRoleId    String?
+  rbacRole      RbacRole? @relation(fields: [rbacRoleId], references: [id], onDelete: SetNull)
+  accounts      Account[]
+  sessions      Session[]
+  posts         Post[]
+  postRevisions PostRevision[]
+  knowledgeArticles KnowledgeArticle[]
+  mediaUploads  MediaAsset[]
+  apiKeys       ApiKey[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([rbacRoleId])
+}
+
+model RbacRole {
+  id          String           @id @default(cuid())
+  name        String
+  slug        String           @unique
+  description String?          @db.Text
+  isSystem    Boolean          @default(false)
+  users       User[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Permission {
+  id        String           @id @default(cuid())
+  key       String           @unique
+  module    String
+  action    RbacAction
+  label     String?
+  roles     RolePermission[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@index([module])
+  @@unique([module, action])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         RbacRole   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Category {
+  id             String         @id @default(cuid())
+  name           String
+  slug           String         @unique
+  parentId       String?
+  parent         Category?      @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children       Category[]     @relation("CategoryHierarchy")
+  postCategories PostCategory[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([parentId])
+}
+
+model Tag {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  postTags  PostTag[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+}
+
+model PostCategory {
+  postId     String
+  categoryId String
+  post       Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([postId, categoryId])
+  @@index([categoryId])
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+}
+
+model Post {
+  id                     String         @id @default(cuid())
+  title                  String
+  slug                   String         @unique
+  excerpt                String?        @db.Text
+  contentHtml            String?        @db.Text
+  contentJson            Json?
+  status                 PublishStatus  @default(DRAFT)
+  publishedAt            DateTime?
+  scheduledPublishAt     DateTime?
+  isSticky               Boolean        @default(false)
+  visibilityPasswordHash String?
+  featuredImageUrl       String?
+  seo                    Json?
+  ai                     Json?
+  schema                 Json?
+  authorId               String?
+  author                 User?          @relation(fields: [authorId], references: [id])
+  postCategories         PostCategory[]
+  postTags               PostTag[]
+  revisions              PostRevision[]
+  translations           PostTranslation[]
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([status])
+}
+
+model PostTranslation {
+  id          String   @id @default(cuid())
+  postId      String
+  locale      String
+  title       String
+  excerpt     String?  @db.Text
+  contentHtml String?  @db.Text
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, locale])
+  @@index([postId])
+}
+
+model PostRevision {
+  id            String           @id @default(cuid())
+  postId        String
+  post          Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  kind          PostRevisionKind
+  title         String
+  excerpt       String?          @db.Text
+  contentHtml   String?          @db.Text
+  contentJson   Json?
+  createdAt     DateTime         @default(now())
+  createdById   String?
+  createdBy     User?            @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([postId, createdAt(sort: Desc)])
+}
+
+model Service {
+  id          String         @id @default(cuid())
+  title       String
+  slug        String         @unique
+  summary     String?
+  contentHtml String?        @db.Text
+  contentJson Json?
+  status      PublishStatus  @default(DRAFT)
+  seo         Json?
+  ai          Json?
+  schema      Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([status])
+}
+
+model KnowledgeApp {
+  id          String               @id @default(cuid())
+  name        String
+  slug        String               @unique
+  description String?              @db.Text
+  icon        String?
+  parentId    String?
+  parent      KnowledgeApp?        @relation("KnowledgeAppHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    KnowledgeApp[]       @relation("KnowledgeAppHierarchy")
+  articles    KnowledgeArticleApp[]
+  primaryArticles KnowledgeArticle[] @relation("KnowledgeArticlePrimaryApp")
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@index([slug])
+  @@index([parentId])
+}
+
+model KnowledgeSection {
+  id          String                   @id @default(cuid())
+  name        String
+  slug        String                   @unique
+  description String?                  @db.Text
+  parentId    String?
+  parent      KnowledgeSection?        @relation("KnowledgeSectionHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    KnowledgeSection[]       @relation("KnowledgeSectionHierarchy")
+  articles    KnowledgeArticleSection[]
+  primaryArticles KnowledgeArticle[]   @relation("KnowledgeArticlePrimarySection")
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
+
+  @@index([slug])
+  @@index([parentId])
+}
+
+model KnowledgeArticle {
+  id                String                    @id @default(cuid())
+  title             String
+  slug              String                    @unique
+  excerpt           String?                   @db.Text
+  contentHtml       String?                   @db.Text
+  contentJson       Json?
+  status            PublishStatus             @default(DRAFT)
+  publishedAt       DateTime?
+  featuredImageUrl  String?
+  seo               Json?
+  schema            Json?
+  readingTime       String?
+  headings          Json?
+  primaryAppId      String?
+  primaryApp        KnowledgeApp?             @relation("KnowledgeArticlePrimaryApp", fields: [primaryAppId], references: [id], onDelete: SetNull)
+  primarySectionId  String?
+  primarySection    KnowledgeSection?         @relation("KnowledgeArticlePrimarySection", fields: [primarySectionId], references: [id], onDelete: SetNull)
+  authorId          String?
+  author            User?                     @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  apps              KnowledgeArticleApp[]
+  sections          KnowledgeArticleSection[]
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+
+  @@index([slug])
+  @@index([status])
+  @@index([primaryAppId])
+  @@index([primarySectionId])
+}
+
+model KnowledgeArticleApp {
+  articleId String
+  appId     String
+  article   KnowledgeArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  app       KnowledgeApp     @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, appId])
+  @@index([appId])
+}
+
+model KnowledgeArticleSection {
+  articleId String
+  sectionId String
+  article   KnowledgeArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  section   KnowledgeSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, sectionId])
+  @@index([sectionId])
+}
+
+model CaseStudy {
+  id          String         @id @default(cuid())
+  title       String
+  slug        String         @unique
+  excerpt     String?
+  contentHtml String?        @db.Text
+  contentJson Json?
+  status      PublishStatus  @default(DRAFT)
+  publishedAt DateTime?
+  seo         Json?
+  ai          Json?
+  schema      Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([status])
+}
+
+model Page {
+  id          String         @id @default(cuid())
+  title       String
+  slug        String         @unique
+  contentHtml String?        @db.Text
+  contentJson Json?
+  status      PublishStatus  @default(DRAFT)
+  seo         Json?
+  ai          Json?
+  schema      Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([status])
+}
+
+model Testimonial {
+  id        String         @id @default(cuid())
+  quote     String         @db.Text
+  author    String
+  role      String?
+  company   String?
+  status    PublishStatus  @default(DRAFT)
+  seo       Json?
+  ai        Json?
+  schema    Json?
+  sortOrder Int            @default(0)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([status])
+}
+
+model Client {
+  id        String         @id @default(cuid())
+  name      String
+  slug      String         @unique
+  logoUrl   String?
+  website   String?
+  status    PublishStatus  @default(DRAFT)
+  seo       Json?
+  ai        Json?
+  schema    Json?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([status])
+}
+
+/// Careers / open roles shown on /careers (admin-managed).
+model JobPost {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  department   String
+  location     String
+  type         String
+  experience   String
+  description  String        @db.Text
+  requirements Json
+  status       PublishStatus @default(DRAFT)
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status])
+  @@index([sortOrder])
+  @@map("job_posts")
+}
+
+model Menu {
+  id        String         @id @default(cuid())
+  name      String
+  slug      String         @unique
+  items     Json
+  status    PublishStatus  @default(DRAFT)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([slug])
+}
+
+/** Uploaded file under /uploads/YYYY/MM/DD/ (WordPress-style paths) */
+model MediaAsset {
+  id           String   @id @default(cuid())
+  url          String   @unique
+  mime         String
+  sizeBytes    Int
+  width        Int?
+  height       Int?
+  originalName String
+  alt          String   @default("")
+  title        String   @default("")
+  uploadedById String?
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([mime])
+}
+
+// Shared key/value settings used by plugins.
+// The table name is historical; the SMM agent feature no longer uses it.
+
+model SmmSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+
+  @@map("smm_settings")
+}
+
+model ZernioTenantProfile {
+  id               String                @id @default(cuid())
+  zernioProfileId  String                @unique
+  name             String                @default("CMS default")
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  socialAccounts   ZernioSocialAccount[]
+
+  @@map("zernio_tenant_profiles")
+}
+
+/// Cached connected social accounts from [Zernio](https://zernio.com/).
+model ZernioSocialAccount {
+  id              String              @id @default(cuid())
+  tenantProfileId String
+  tenantProfile   ZernioTenantProfile @relation(fields: [tenantProfileId], references: [id], onDelete: Cascade)
+  zernioAccountId String              @unique
+  platform        String
+  username        String?
+  displayName     String?
+  avatarUrl       String?
+  profileJson     Json?
+  connectedAt     DateTime            @default(now())
+  disconnectedAt  DateTime?
+
+  @@index([tenantProfileId])
+  @@index([platform])
+  @@map("zernio_social_accounts")
+}
+
+/// Social calendar post (Zernio plugin). Draft -> pending approval -> approved -> scheduled in Zernio.
+model SocialPost {
+  id             String    @id @default(cuid())
+  title          String?   @db.VarChar(191)
+  content        String    @db.Text
+  /// string[] of public https media URLs
+  mediaUrls      Json?
+  /// { zernioAccountId, platform }[]
+  targets        Json
+  /// { gbp?: {...}, linkedinOrganizationUrn?: string }
+  options        Json?
+  /// DRAFT | PENDING_APPROVAL | APPROVED | SCHEDULED | PUBLISHED | PARTIAL | FAILED | CANCELLED
+  status         String    @default("DRAFT") @db.VarChar(32)
+  scheduledFor   DateTime?
+  timezone       String    @default("Asia/Kolkata") @db.VarChar(64)
+  createdById    String?   @db.VarChar(191)
+  approvedById   String?   @db.VarChar(191)
+  approvedAt     DateTime?
+  zernioPostId   String?   @db.VarChar(64)
+  result         Json?
+  lastError      String?   @db.Text
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status])
+  @@index([scheduledFor])
+  @@map("social_posts")
+}
+
+enum SmtpEncryption {
+  TLS
+  SSL
+  NONE
+}
+
+enum FormSubmissionStatus {
+  UNREAD
+  READ
+}
+
+/// Singleton SMTP configuration for consultation form emails.
+model SmtpSettings {
+  id                String         @id @default("default")
+  host              String
+  port              Int
+  username          String
+  passwordEncrypted String         @db.Text
+  encryption        SmtpEncryption @default(TLS)
+  fromEmail         String
+  fromName          String
+  notificationEmail String?
+  updatedAt         DateTime       @updatedAt
+
+  @@map("smtp_settings")
+}
+
+/// Singleton user confirmation email template for form submissions.
+model FormConfirmationEmailTemplate {
+  id             String   @id
+  subject        String
+  title          String   @default("Thank you, {{name}}!")
+  htmlBody       String   @db.Text
+  textBody       String   @db.Text
+  headerImageUrl String?
+  updatedAt      DateTime @updatedAt
+
+  @@map("form_confirmation_email_templates")
+}
+
+/// Hero consultation form submissions.
+model FormSubmission {
+  id              String               @id @default(cuid())
+  name            String
+  email           String
+  phone           String
+  subject         String
+  message         String               @db.Text
+  companyName     String?
+  firstName       String?
+  lastName        String?
+  consentAccepted Boolean?
+  metadata        Json?
+  status          FormSubmissionStatus @default(UNREAD)
+  source          String               @default("hero-consultation")
+  ipAddress       String?
+  ipCity          String?
+  ipCountry       String?
+  createdAt       DateTime             @default(now())
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@map("form_submissions")
+}
+
+/// Singleton homepage multi-step popup form configuration.
+model HomePopupFormSettings {
+  id                  String   @id @default("default")
+  enabled             Boolean  @default(false)
+  delaySeconds        Int      @default(10)
+  showOncePerSession  Boolean  @default(true)
+  successTitle        String
+  successMessage      String   @db.Text
+  consentLabel        String
+  submitLabel         String   @default("Submit")
+  steps               Json
+  updatedAt           DateTime @updatedAt
+
+  @@map("home_popup_form_settings")
+}
+
+enum RecaptchaVersion {
+  V2
+  V3
+}
+
+/// Singleton Google reCAPTCHA configuration for contact forms.
+model RecaptchaSettings {
+  id                 String           @id @default("default")
+  enabled            Boolean          @default(false)
+  version            RecaptchaVersion @default(V3)
+  siteKey            String?
+  secretKeyEncrypted String?          @db.Text
+  v3MinScore         Float            @default(0.5)
+  updatedAt          DateTime         @updatedAt
+
+  @@map("recaptcha_settings")
+}
+
+/// Singleton public site identity overrides (logo, favicon, title). Empty fields fall back to theme brand.
+model SiteIdentity {
+  id            String   @id @default("default")
+  siteTitle     String?  @db.VarChar(200)
+  tagline       String?  @db.VarChar(300)
+  logoUrl       String?  @db.VarChar(500)
+  footerLogoUrl String?  @db.VarChar(500)
+  faviconUrl    String?  @db.VarChar(500)
+  updatedAt     DateTime @updatedAt
+
+  @@map("site_identity")
+}
+
+/// External Content API key (plaintext shown once at creation; only hash stored).
+model ApiKey {
+  id          String          @id @default(cuid())
+  name        String
+  keyPrefix   String
+  keyHash     String          @unique
+  createdById String
+  createdBy   User            @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  lastUsedAt  DateTime?
+  revokedAt   DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  requestLogs ApiRequestLog[]
+
+  @@index([keyPrefix])
+  @@index([createdById])
+  @@map("api_keys")
+}
+
+/// Usage log for Content API requests authenticated with an ApiKey.
+model ApiRequestLog {
+  id           String   @id @default(cuid())
+  apiKeyId     String
+  apiKey       ApiKey   @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+  method       String
+  path         String
+  statusCode   Int
+  ip           String
+  userAgent    String?
+  durationMs   Int?
+  errorMessage String?  @db.Text
+  createdAt    DateTime @default(now())
+
+  @@index([apiKeyId, createdAt])
+  @@index([createdAt])
+  @@index([ip])
+  @@map("api_request_logs")
+}
+
+// AI visibility plugin: buyer prompts checked daily on AI assistants.
+
+model AiPrompt {
+  id        String     @id @default(cuid())
+  text      String     @db.VarChar(500)
+  topic     String     @default("General") @db.VarChar(60)
+  active    Boolean    @default(true)
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  answers   AiAnswer[]
+
+  @@index([active, sortOrder])
+  @@map("ai_prompts")
+}
+
+model AiRun {
+  id          String     @id @default(cuid())
+  trigger     String     @db.VarChar(16)
+  status      String     @default("running") @db.VarChar(16)
+  answerCount Int        @default(0)
+  errorCount  Int        @default(0)
+  message     String?    @db.Text
+  startedAt   DateTime   @default(now())
+  finishedAt  DateTime?
+  answers     AiAnswer[]
+
+  @@index([startedAt])
+  @@map("ai_runs")
+}
+
+/// One engine's answer to one prompt on one IST day (re-running the same day replaces it).
+model AiAnswer {
+  id         String   @id @default(cuid())
+  runId      String
+  promptId   String
+  engine     String   @db.VarChar(24)
+  runDate    String   @db.VarChar(10)
+  status     String   @db.VarChar(8)
+  answerText String?  @db.MediumText
+  error      String?  @db.Text
+  mentioned  Boolean  @default(false)
+  ourRank    Int?
+  ourCited   Boolean  @default(false)
+  brands     Json?
+  citations  Json?
+  latencyMs  Int      @default(0)
+  createdAt  DateTime @default(now())
+  run        AiRun    @relation(fields: [runId], references: [id], onDelete: Cascade)
+  prompt     AiPrompt @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@unique([promptId, engine, runDate])
+  @@index([runDate, engine])
+  @@index([runId])
+  @@map("ai_answers")
+}

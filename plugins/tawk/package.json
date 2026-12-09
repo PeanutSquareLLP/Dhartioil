@@ -1,0 +1,27 @@
+{
+  "name": "@peanutsquare/plugin-tawk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tawk.to live chat widget. Property ID and widget ID come from settings, not code.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.tsx",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.2"
+  },
+  "dependencies": {
+    "@tawk.to/tawk-messenger-react": "^2.0.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
