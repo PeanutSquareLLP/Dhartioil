@@ -1,0 +1,31 @@
+{
+  "name": "@peanutsquare/plugin-home-popup",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./modal": "./src/components/home-popup-modal.tsx",
+    "./schema": "./src/schema.ts",
+    "./types": "./src/types.ts",
+    "./frequency": "./src/frequency.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.2"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.15",
+    "framer-motion": "^12.8.5",
+    "lucide-react": "^0.477.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^3.24.2"
+  }
+}

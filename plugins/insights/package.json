@@ -1,0 +1,29 @@
+{
+  "name": "@peanutsquare/plugin-insights",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Site insights dashboard: GA4, Search Console, AI-answer referrals, Meta ads sheet and blog performance. Config-driven, no site-specific code.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./config": "./src/config.ts",
+    "./types": "./src/types.ts",
+    "./dashboard": "./src/components/insights-dashboard.tsx"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.2"
+  },
+  "dependencies": {
+    "lucide-react": "^0.552.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

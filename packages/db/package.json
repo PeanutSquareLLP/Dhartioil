@@ -1,0 +1,36 @@
+{
+  "name": "@repo/db",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./rbac": "./src/rbac-catalog.ts"
+  },
+  "scripts": {
+    "db:generate": "node ./prisma-cli.cjs generate",
+    "db:migrate": "node ./prisma-cli.cjs migrate dev",
+    "db:deploy": "node ./prisma-cli.cjs migrate deploy",
+    "db:reset": "node ./prisma-cli.cjs migrate reset --force",
+    "db:push": "node ./prisma-cli.cjs db push",
+    "db:studio": "node ./prisma-cli.cjs studio",
+    "db:seed": "node ./prisma-cli.cjs generate && node ./prisma-cli.cjs db seed",
+    "db:repair-rbac": "node ./scripts/repair-rbac.cjs",
+    "postinstall": "node ./prisma-cli.cjs generate",
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "build": "node ./prisma-cli.cjs generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/node": "^22.15.3",
+    "eslint": "^9.39.1",
+    "prisma": "^6.19.0",
+    "typescript": "5.9.2"
+  }
+}
