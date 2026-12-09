@@ -1,5 +1,6 @@
 "use server";
 
+import { z } from "zod";
 import { requirePermission } from "@/lib/rbac";
 import { revalidateTags } from "@/lib/revalidate";
 import { pageCreateSchema, pageUpdateSchema } from "./page.schema";
@@ -34,4 +35,14 @@ export async function deletePageAction(id: string) {
   await svc.deletePage(id);
   tags([existing.slug]);
   return { ok: true as const };
+}
+
+const deleteManySchema = z.array(z.string().min(1)).min(1);
+
+export async function deletePagesAction(rawIds: string[]) {
+  await requirePermission("pages", "delete");
+  const ids = deleteManySchema.parse(rawIds);
+  const slugs = await svc.deletePages(ids);
+  tags(slugs);
+  return { ok: true as const, count: slugs.length };
 }

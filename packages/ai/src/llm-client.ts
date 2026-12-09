@@ -72,17 +72,17 @@ function defaultBaseForProvider(p: LlmProviderId): string {
   switch (p) {
     case "openai":
     case "custom_openai_compatible":
-      return process.env.OPENAI_BASE_URL?.trim() || DEFAULT_OPENAI_BASE;
+      return validateLlmBaseUrlOverride(process.env.OPENAI_BASE_URL) || DEFAULT_OPENAI_BASE;
     case "anthropic":
       return DEFAULT_ANTHROPIC_BASE;
     case "openrouter":
-      return process.env.OPENROUTER_BASE_URL?.trim() || DEFAULT_OPENROUTER_BASE;
+      return validateLlmBaseUrlOverride(process.env.OPENROUTER_BASE_URL) || DEFAULT_OPENROUTER_BASE;
     case "moonshot":
-      return process.env.MOONSHOT_BASE_URL?.trim() || DEFAULT_MOONSHOT_BASE;
+      return validateLlmBaseUrlOverride(process.env.MOONSHOT_BASE_URL) || DEFAULT_MOONSHOT_BASE;
     case "zhipu":
-      return process.env.ZHIPU_BASE_URL?.trim() || DEFAULT_ZHIPU_BASE;
+      return validateLlmBaseUrlOverride(process.env.ZHIPU_BASE_URL) || DEFAULT_ZHIPU_BASE;
     case "xai":
-      return process.env.XAI_BASE_URL?.trim() || DEFAULT_XAI_BASE;
+      return validateLlmBaseUrlOverride(process.env.XAI_BASE_URL) || DEFAULT_XAI_BASE;
     case "gemini":
       return validateLlmBaseUrlOverride(process.env.GEMINI_BASE_URL) || DEFAULT_GEMINI_BASE;
     default:
@@ -116,7 +116,7 @@ function apiKeyForProvider(p: LlmProviderId): string | undefined {
   }
 }
 
-/** Validate override URL: https only, hostname in allowlist. */
+/** Validate override URL: https only (http allowed for localhost/127.0.0.1), hostname in allowlist. */
 export function validateLlmBaseUrlOverride(raw: string | null | undefined): string | null {
   if (!raw?.trim()) return null;
   let u: URL;
@@ -125,9 +125,10 @@ export function validateLlmBaseUrlOverride(raw: string | null | undefined): stri
   } catch {
     return null;
   }
-  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
   const host = u.hostname.toLowerCase();
   if (!ALLOWED_OVERRIDE_HOSTS.has(host)) return null;
+  const isLocal = host === "localhost" || host === "127.0.0.1";
+  if (u.protocol !== "https:" && !(isLocal && u.protocol === "http:")) return null;
   return u.toString().replace(/\/$/, "");
 }
 
@@ -152,10 +153,9 @@ export function resolveEffectiveLlmConfig(overrides?: RunnerLlmOverrides | null)
     baseUrl = DEFAULT_ANTHROPIC_BASE;
   }
   if (provider === "custom_openai_compatible") {
-    const custom = process.env.LLM_CUSTOM_BASE_URL?.trim();
-    if (custom) {
-      const v = validateLlmBaseUrlOverride(custom) || custom;
-      baseUrl = v.replace(/\/$/, "");
+    const validatedCustom = validateLlmBaseUrlOverride(process.env.LLM_CUSTOM_BASE_URL);
+    if (validatedCustom) {
+      baseUrl = validatedCustom;
     }
   }
 

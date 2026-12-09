@@ -27,11 +27,11 @@ const settings = parseGoogleJobsSettings({
   addressCountry: "IN",
   defaultValidityDays: 30,
 });
-const opts = { siteUrl: "https://sas.peanutsquare.com", url: "https://sas.peanutsquare.com/careers/apply?job=odoo-dev", directApply: true, now };
+const opts = { siteUrl: "https://sas.peanutsquare.com", url: "https://sas.peanutsquare.com/careers/apply?job=plant-operator", directApply: true, now };
 const job: GoogleJobInput = {
-  slug: "odoo-dev",
-  title: "Odoo Developer",
-  description: "<p>Build <strong>Odoo</strong> modules.</p>",
+  slug: "plant-operator",
+  title: "Plant Operator",
+  description: "<p>Operate <strong>refinery</strong> lines.</p>",
   type: "Full-time",
   location: "Ahmedabad",
   datePosted: "2026-10-01T05:00:00Z",
@@ -46,13 +46,13 @@ describe("google-jobs JobPosting mapping", () => {
     expect(ld).toMatchObject({
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      title: "Odoo Developer",
-      description: "<p>Build <strong>Odoo</strong> modules.</p>",
+      title: "Plant Operator",
+      description: "<p>Operate <strong>refinery</strong> lines.</p>",
       datePosted: "2026-10-01T05:00:00.000Z",
       validThrough: "2026-11-09T05:00:00.000Z",
       employmentType: "FULL_TIME",
       directApply: true,
-      identifier: { "@type": "PropertyValue", name: "Peanut Square LLP", value: "odoo-dev" },
+      identifier: { "@type": "PropertyValue", name: "Peanut Square LLP", value: "plant-operator" },
       hiringOrganization: {
         "@type": "Organization",
         name: "Peanut Square LLP",

@@ -46,3 +46,15 @@ export async function updatePage(input: PageUpdateInput) {
 export async function deletePage(id: string) {
   await prisma.page.delete({ where: { id } });
 }
+
+export async function deletePages(ids: string[]) {
+  const existing = await prisma.page.findMany({
+    where: { id: { in: ids } },
+    select: { id: true, slug: true },
+  });
+  if (existing.length === 0) return [];
+  await prisma.page.deleteMany({
+    where: { id: { in: existing.map((p) => p.id) } },
+  });
+  return existing.map((p) => p.slug);
+}

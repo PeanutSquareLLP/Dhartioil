@@ -4,7 +4,8 @@
   "private": true,
   "exports": {
     ".": "./src/config.ts",
-    "./middleware": "./src/middleware-config.ts"
+    "./middleware": "./src/middleware-config.ts",
+    "./login-throttle": "./src/login-throttle.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",

@@ -46,11 +46,7 @@ export default async function DhartiBlogListingPage() {
           >
             <p className="text-lg font-medium">No articles published yet.</p>
             <p className="text-sm mt-2" style={{ color: "#6b4532" }}>
-              Create and publish your first post from{" "}
-              <Link href="/admin/posts" className="underline font-semibold" style={{ color: "#c8653f" }}>
-                CMS Admin → Posts
-              </Link>
-              .
+              New stories and updates from Gondal will appear here soon.
             </p>
           </div>
         ) : (

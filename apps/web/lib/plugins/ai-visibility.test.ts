@@ -26,9 +26,9 @@ const ALL_KEYS = { OPENAI_API_KEY: "k", GEMINI_API_KEY: "k", PERPLEXITY_API_KEY:
 
 describe("analyzeAnswer", () => {
   it("ranks brands by first appearance and finds us via aliases", () => {
-    const text = "1. **Zoho CRM** – popular.\n2. **PeanutSquare** – built for tiles.\n3. **Odoo** – open source.";
+    const text = "1. **Zoho CRM** – popular.\n2. **PeanutSquare** – built for tiles.\n3. **SAP Business One** – enterprise ERP.";
     const a = analyzeAnswer({ text, citations: ["https://www.g2.com/x", "https://sas.peanutsquare.com/a"] }, matchers, "peanutsquare.com");
-    expect(a.brands.map((b) => b.name)).toEqual(["Zoho CRM", "Peanut Square SAS", "Odoo"]);
+    expect(a.brands.map((b) => b.name)).toEqual(["Zoho CRM", "Peanut Square SAS", "SAP Business One"]);
     expect(a.ourRank).toBe(2);
     expect(a.mentioned).toBe(true);
     expect(a.ourCited).toBe(true);

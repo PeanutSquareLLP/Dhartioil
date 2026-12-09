@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { PublishStatus, RbacAction, Role } from "./generated/prisma-client";
+import { RbacAction, Role } from "./generated/prisma-client";
 import { prisma } from "./index";
 import {
   allPermissionKeys,
@@ -12,95 +12,6 @@ import {
   RBAC_MODULES,
   SUPER_ADMIN_SLUG,
 } from "./rbac-catalog";
-
-/** Mirrors apps/web careers seed openings (slug = legacy public job id). */
-const CAREER_JOB_SEEDS = [
-  {
-    slug: "sr-odoo-dev",
-    title: "Senior Odoo Developer",
-    department: "Development",
-    location: "Remote (India)",
-    type: "Full-Time",
-    experience: "4+ Years",
-    description:
-      "We are looking for a Senior Odoo Developer to lead customization, migration, and modular development of Odoo ERP systems.",
-    requirements: [
-      "Extensive experience with Odoo customization (modules, models, views, workflows)",
-      "Strong proficiency in Python, PostgreSQL, and JavaScript",
-      "Experience with Odoo database migration and external APIs",
-      "Leadership skills to mentor junior developers and conduct code reviews",
-    ],
-    sortOrder: 0,
-  },
-  {
-    slug: "qa-auto-eng",
-    title: "QA Automation Engineer",
-    department: "Quality Assurance",
-    location: "Remote (India)",
-    type: "Full-Time",
-    experience: "3+ Years",
-    description:
-      "Join us to architect and run comprehensive test suites for Odoo applications and custom business software integrations.",
-    requirements: [
-      "Strong experience in test automation frameworks (Selenium, Playwright, or Cypress)",
-      "Good understanding of ERP workflows and business processes",
-      "Proficient in writing clear, concise test plans and bug reports",
-      "Knowledge of continuous integration (CI) pipelines is a plus",
-    ],
-    sortOrder: 1,
-  },
-  {
-    slug: "uiux-designer",
-    title: "UI/UX Designer",
-    department: "Design",
-    location: "Remote",
-    type: "Full-Time",
-    experience: "2+ Years",
-    description:
-      "We want a visual designer to design premium, user-focused web applications, admin dashboards, and landing pages.",
-    requirements: [
-      "Expert knowledge of Figma, typography, color theory, and responsive layouts",
-      "Ability to create high-fidelity wireframes, interactive prototypes, and custom SVG assets",
-      "Basic understanding of frontend frameworks (React/Next.js) is a plus",
-      "Strong portfolio showcasing human-centered product designs",
-    ],
-    sortOrder: 2,
-  },
-  {
-    slug: "odoo-consultant",
-    title: "Odoo Functional Consultant",
-    department: "Consulting",
-    location: "Remote",
-    type: "Full-Time",
-    experience: "3+ Years",
-    description:
-      "Translate business requirements into efficient Odoo modules and guide global enterprise teams through system implementation.",
-    requirements: [
-      "Excellent understanding of Odoo modules (Accounting, Sales, Inventory, Purchase, CRM)",
-      "Superb communication and client-handling capabilities",
-      "Experience training end-users and preparing functional design documents",
-      "Analytical mindset to map complex business processes into ERP workflows",
-    ],
-    sortOrder: 3,
-  },
-  {
-    slug: "frontend-dev",
-    title: "Frontend Developer (React/Next.js)",
-    department: "Development",
-    location: "Remote",
-    type: "Full-Time",
-    experience: "3+ Years",
-    description:
-      "Build rapid, pixel-perfect, interactive web applications using Next.js, Framer Motion, and modern CSS strategies.",
-    requirements: [
-      "Excellent JS/TS skills and deep knowledge of React and Next.js (App Router)",
-      "Proficient with CSS animations, responsive layouts, and performance optimization",
-      "Experience working with REST and GraphQL API integrations",
-      "High attention to detail regarding visual aesthetics and smooth UX interactions",
-    ],
-    sortOrder: 4,
-  },
-] as const;
 
 async function seedPermissions() {
   for (const mod of RBAC_MODULES) {
@@ -226,28 +137,8 @@ async function main() {
     update: {},
   });
 
-  for (const job of CAREER_JOB_SEEDS) {
-    await prisma.jobPost.upsert({
-      where: { slug: job.slug },
-      create: {
-        slug: job.slug,
-        title: job.title,
-        department: job.department,
-        location: job.location,
-        type: job.type,
-        experience: job.experience,
-        description: job.description,
-        requirements: [...job.requirements],
-        status: PublishStatus.PUBLISHED,
-        sortOrder: job.sortOrder,
-      },
-      update: {},
-    });
-  }
-
   console.info(`Seeded admin user: ${email} (Super Admin)`);
   console.info(`Seeded RBAC roles: ${SUPER_ADMIN_SLUG}, ${EDITOR_SLUG}, ${AUTHOR_SLUG}`);
-  console.info(`Seeded ${CAREER_JOB_SEEDS.length} job posts`);
 }
 
 main()

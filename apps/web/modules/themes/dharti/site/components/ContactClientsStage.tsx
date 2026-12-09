@@ -101,7 +101,6 @@ const ContactClientsStage = forwardRef<HTMLElement>(
         ref={ref}
         className="b3d-overlay b3d-s12"
         aria-label="Contact Dharti Industries"
-        aria-hidden="true"
       >
         <div className="b3d-contact-scroll">
           <div className="b3d-contact-shell">

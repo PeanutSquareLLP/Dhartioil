@@ -1,17 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
-import localFont from "next/font/local";
 import { getResolvedSiteBrand } from "@/lib/site-identity/resolve";
 import "./globals.css";
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await getResolvedSiteBrand();
@@ -39,7 +29,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         {children}
       </body>
     </html>

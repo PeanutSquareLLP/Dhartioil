@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@repo/db";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { PagesTable } from "@/modules/page/pages-table";
 
 export default async function AdminPagesPage() {
   const rows = await prisma.page.findMany({
@@ -30,43 +29,15 @@ export default async function AdminPagesPage() {
           <Link href="/admin/pages/new">New page</Link>
         </Button>
       </div>
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead>Slug</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Updated</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((r) => (
-              <TableRow key={r.id}>
-                <TableCell className="font-medium">{r.title}</TableCell>
-                <TableCell className="text-muted-foreground">{r.slug}</TableCell>
-                <TableCell>
-                  <Badge variant="outline">{r.status}</Badge>
-                </TableCell>
-                <TableCell className="text-right text-sm text-muted-foreground">{r.updatedAt.toLocaleString()}</TableCell>
-                <TableCell className="text-right">
-                  <Button asChild size="sm" variant="ghost">
-                    <Link href={`/admin/pages/${r.id}`}>Edit</Link>
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-            {rows.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={5} className="py-10 text-center text-sm text-muted-foreground">
-                  No pages yet.
-                </TableCell>
-              </TableRow>
-            ) : null}
-          </TableBody>
-        </Table>
-      </div>
+      <PagesTable
+        rows={rows.map((r) => ({
+          id: r.id,
+          title: r.title,
+          slug: r.slug,
+          status: r.status,
+          updatedAtLabel: r.updatedAt.toLocaleString(),
+        }))}
+      />
     </div>
   );
 }

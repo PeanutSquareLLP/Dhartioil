@@ -286,9 +286,6 @@ export function DhartiEditorialFooter() {
           <a href="mailto:dharti_industries22@yahoo.co.in" className="hover:underline">
             dharti_industries22@yahoo.co.in
           </a>
-          <Link href="/admin" className="font-semibold hover:underline" style={{ color: "#c8653f" }}>
-            Manage in CMS
-          </Link>
         </div>
       </div>
     </footer>
