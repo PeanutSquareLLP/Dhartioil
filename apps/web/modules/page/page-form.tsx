@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { createPageAction, updatePageAction } from "./page.actions";
+import { createPageAction, deletePageAction, updatePageAction } from "./page.actions";
 import { pageFormSchema, type PageFormValues } from "./page.schema";
 
 type Props = { defaultValues?: Partial<PageFormValues> };
@@ -80,6 +80,20 @@ export function PageForm({ defaultValues }: Props) {
     });
   });
 
+  const onDelete = () => {
+    const id = defaultValues?.id;
+    if (!id) return;
+    const label = defaultValues?.title || defaultValues?.slug || "this page";
+    if (!window.confirm(`Delete page "${label}"? This cannot be undone.`)) return;
+    startTransition(async () => {
+      const r = await runWithAdminToast({ success: "Page deleted" }, () => deletePageAction(id));
+      if (r !== undefined) {
+        router.push("/admin/pages");
+        router.refresh();
+      }
+    });
+  };
+
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       <Card>
@@ -139,9 +153,16 @@ export function PageForm({ defaultValues }: Props) {
           </div>
         </CardContent>
       </Card>
-      <Button type="submit" disabled={pending}>
-        Save
-      </Button>
+      <div className="flex items-center gap-3">
+        <Button type="submit" disabled={pending}>
+          Save
+        </Button>
+        {defaultValues?.id ? (
+          <Button type="button" variant="destructive" disabled={pending} onClick={onDelete}>
+            Delete
+          </Button>
+        ) : null}
+      </div>
     </form>
   );
 }

@@ -105,7 +105,7 @@ describe("submitPopupConsultation", () => {
 
     expect(mockSendMailViaSmtp.mock.calls[0]?.[0]).toMatchObject({
       to: ["admin@example.com"],
-      subject: "[Peanut Square SAS] New popup form: Ada Lovelace",
+      subject: "[Dharti Industries — House of Bhumi] New popup form: Ada Lovelace",
       replyTo: "ada@example.com",
     });
 

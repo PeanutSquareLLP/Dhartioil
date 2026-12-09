@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { createMenuAction, updateMenuAction } from "./menu.actions";
+import { createMenuAction, deleteMenuAction, updateMenuAction } from "./menu.actions";
 import { menuFormSchema, type MenuFormValues } from "./menu.schema";
 
 type Props = { defaultValues?: Partial<MenuFormValues> };
@@ -46,6 +46,20 @@ export function MenuForm({ defaultValues }: Props) {
     });
   });
 
+  const onDelete = () => {
+    const id = defaultValues?.id;
+    if (!id) return;
+    const label = defaultValues?.name || defaultValues?.slug || "this menu";
+    if (!window.confirm(`Delete menu "${label}"? This cannot be undone.`)) return;
+    startTransition(async () => {
+      const r = await runWithAdminToast({ success: "Menu deleted" }, () => deleteMenuAction(id));
+      if (r !== undefined) {
+        router.push("/admin/menus");
+        router.refresh();
+      }
+    });
+  };
+
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       <Card>
@@ -77,9 +91,16 @@ export function MenuForm({ defaultValues }: Props) {
           </div>
         </CardContent>
       </Card>
-      <Button type="submit" disabled={pending}>
-        Save
-      </Button>
+      <div className="flex items-center gap-3">
+        <Button type="submit" disabled={pending}>
+          Save
+        </Button>
+        {defaultValues?.id ? (
+          <Button type="button" variant="destructive" disabled={pending} onClick={onDelete}>
+            Delete
+          </Button>
+        ) : null}
+      </div>
     </form>
   );
 }

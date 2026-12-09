@@ -16,10 +16,8 @@ export default async function AdminServicesPage() {
         className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-950 dark:text-amber-100"
         role="status"
       >
-        <strong className="font-medium">Deprecated.</strong> Public service pages are static routes at the site root (e.g.{" "}
-        <code className="rounded bg-background/60 px-1">/odoo</code>). Old URLs <code className="rounded bg-background/60 px-1">/services/:slug</code> redirect to{" "}
-        <code className="rounded bg-background/60 px-1">/:slug</code>. See <code className="rounded bg-background/60 px-1">modules/marketing/README.md</code>. This admin
-        list is legacy data only.
+        <strong className="font-medium">Deprecated.</strong> Public marketing routes live under the active theme. Old URLs <code className="rounded bg-background/60 px-1">/services/:slug</code> redirect to{" "}
+        <code className="rounded bg-background/60 px-1">/:slug</code>. This admin list is legacy data only.
       </div>
       <div className="flex items-center justify-between gap-4">
         <div>

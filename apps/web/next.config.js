@@ -18,43 +18,13 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
-import { legacyRedirects } from './legacy-redirects.js';
-
 /**
- * Site theme for this build (docs/THEMES.md). Defaults to "sas" on the sas-website branch.
+ * Site theme for this build (docs/THEMES.md).
  * It is inlined into server and client code through `env` below, so changing it needs a rebuild.
  */
 const siteTheme = (process.env.SITE_THEME || "dharti").trim();
 if (!/^[a-z0-9-]+$/.test(siteTheme) || !fs.existsSync(path.join(appRoot, "modules/themes", siteTheme, "theme.ts"))) {
   throw new Error(`SITE_THEME "${siteTheme}" has no theme at modules/themes/${siteTheme}/theme.ts. See docs/THEMES.md.`);
-}
-
-// Dynamically read case studies hidden status
-function getCaseStudiesStatus() {
-  const contentDir = path.resolve(appRoot, "modules/themes/peanutsquare/case-studies/content");
-  const statusMap = {};
-  if (!fs.existsSync(contentDir)) {
-    return statusMap;
-  }
-  
-  const files = fs.readdirSync(contentDir);
-  for (const file of files) {
-    if (file === "index.ts" || !file.endsWith(".ts")) continue;
-    const filePath = path.join(contentDir, file);
-    const content = fs.readFileSync(filePath, "utf8");
-    
-    // Extract slug
-    const slugMatch = content.match(/"slug"\s*:\s*"([^"]+)"/) || content.match(/'slug'\s*:\s*'([^']+)'/);
-    // Extract hidden
-    const hiddenMatch = content.match(/"hidden"\s*:\s*(true|false)/) || content.match(/'hidden'\s*:\s*(true|false)/);
-    
-    if (slugMatch) {
-      const slug = slugMatch[1];
-      const hidden = hiddenMatch ? hiddenMatch[1] === "true" : false;
-      statusMap[slug] = hidden;
-    }
-  }
-  return statusMap;
 }
 
 
@@ -141,22 +111,6 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/*": ["../../packages/db/src/generated/prisma-client/**/*", "./content/**/*"],
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "sas.peanutsquare.com",
-      },
-      {
-        protocol: "https",
-        hostname: "www.peanutsquare.com",
-      },
-      {
-        protocol: "https",
-        hostname: "peanutsquare.com",
-      },
-    ],
-  },
   async rewrites() {
     // beforeFiles runs before public/. Middleware does not see files in public/.
     return {
@@ -189,48 +143,8 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    const caseStudiesStatus = getCaseStudiesStatus();
-    
-    // Map legacy redirects dynamically
-    const processedLegacyRedirects = legacyRedirects.map(redirect => {
-      if (redirect.caseStudySlug) {
-        const isHidden = caseStudiesStatus[redirect.caseStudySlug] !== false; // If not found in content, default to hidden/removed
-        const destination = isHidden 
-          ? "/case-studies" 
-          : `/case-studies/${redirect.caseStudySlug}`;
-        
-        return {
-          source: redirect.source,
-          destination,
-          permanent: redirect.permanent
-        };
-      }
-      return redirect;
-    });
-
-    const seenSources = new Set(processedLegacyRedirects.map(r => r.source));
-
-    // Also automatically register dynamic redirects for all case studies in the content directory 
-    // to catch direct /case-study/[new-slug] requests without manual legacy file edits
-    const dynamicCaseStudyRedirects = Object.keys(caseStudiesStatus)
-      .map(slug => {
-        const isHidden = caseStudiesStatus[slug];
-        return {
-          source: `/case-study/${slug}`,
-          destination: isHidden ? "/case-studies" : `/case-studies/${slug}`,
-          permanent: true
-        };
-      })
-      .filter(redirect => !seenSources.has(redirect.source));
-
     const { themeRedirects } = await import(`./modules/themes/${siteTheme}/redirects.js`);
-
-    return [
-      // Site-specific redirects come from the active theme (modules/themes/<theme>/redirects.js).
-      ...themeRedirects,
-      ...processedLegacyRedirects,
-      ...dynamicCaseStudyRedirects,
-    ];
+    return [...themeRedirects];
   },
 };
 

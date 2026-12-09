@@ -148,6 +148,12 @@ export default function CommercialShowcaseStage({
     };
     window.addEventListener('resize', onResize);
 
+    for (const el of [s9Ref.current, s10Ref.current, s11Ref.current, s12Ref.current]) {
+      if (el && !el.hasAttribute('aria-hidden')) {
+        el.setAttribute('aria-hidden', 'true');
+      }
+    }
+
     const applyOverlaySection = (
       el: HTMLElement | null,
       vis: { opacity: number; translateYVh: number; interactive: boolean },
@@ -413,7 +419,6 @@ export default function CommercialShowcaseStage({
         ref={s9Ref}
         className="b3d-overlay b3d-s9"
         aria-label="Bhumi groundnut oil by Dharti Industries"
-        aria-hidden="true"
       >
         <div className="b3d-copy-block b3d-copy-left">
           <div className="b3d-kicker">Bhumi · Dharti Industries · Gondal</div>
@@ -485,7 +490,6 @@ export default function CommercialShowcaseStage({
         ref={s10Ref}
         className="b3d-overlay b3d-s10"
         aria-label="Bhumi groundnut oil supply formats from home to trade"
-        aria-hidden="true"
       >
         <div className="b3d-copy-block b3d-copy-right">
           <div className="b3d-kicker">Supply Formats · Home to Trade</div>
@@ -566,7 +570,6 @@ export default function CommercialShowcaseStage({
         ref={s11Ref}
         className="b3d-overlay b3d-s11"
         aria-label="House of Bhumi — Dharti Industries plant, heritage, and contact"
-        aria-hidden="true"
       >
         <div className="b3d-copy-block b3d-copy-left">
           <div className="b3d-kicker">House of Bhumi · Gondal</div>
