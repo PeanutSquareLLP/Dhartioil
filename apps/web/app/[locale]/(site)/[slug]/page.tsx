@@ -3,7 +3,6 @@ import { notFound, redirect } from "next/navigation";
 import { prisma, PublishStatus } from "@repo/db";
 import { normalizeSchemaToGraph, parseSchemaDocument, parseSeoDocument } from "@repo/seo-workbench";
 import { ContentViewTracker } from "@/components/tracking/content-view-tracker";
-import { safeJsonLdHtml, sanitizeCmsHtml } from "@/lib/sanitize-cms-html";
 import { cmsEnabled } from "@/lib/cms-enabled";
 import { getOgMetadata } from "@/lib/metadata";
 import { getResolvedSiteBrand } from "@/lib/site-identity/resolve";
@@ -68,6 +67,8 @@ function pageJsonLd(schema: unknown): unknown | null {
 export default async function DynamicSlugPage({ params }: PageProps) {
   // These pages live in the CMS database.
   if (!cmsEnabled) notFound();
+  // Loaded here, not at the top: it pulls in jsdom, and a failed load would turn every 404 into a 500.
+  const { safeJsonLdHtml, sanitizeCmsHtml } = await import("@/lib/sanitize-cms-html");
   const { slug } = await params;
 
   const post = await prisma.post.findUnique({
