@@ -20,7 +20,6 @@ import {
   type Bottle3DPose,
 } from '../emberleaf/showcase3d';
 import ClientsBand from './ClientsBand';
-import ContactClientsStage from './ContactClientsStage';
 
 interface CommercialShowcaseStageProps {
   syncRef: React.MutableRefObject<((progress: number, now: number) => void) | null>;
@@ -51,9 +50,9 @@ const CAP_OVERHANG_RATIO =
 const TOTAL_STILL_ASPECT = BODY_ASPECT + Math.max(0, CAP_OVERHANG_RATIO);
 
 /**
- * Decoupled commercial showcase (Stages 8–11: Discover, Supply, House of Bhumi, Contact & Clients).
+ * Decoupled commercial showcase (Stages 8–10: Discover, Supply, House of Bhumi).
  * Renders purely in semantic HTML/CSS/SVG with zero WebGL dependency — so commercial content,
- * links, client logos, and the enquiry form remain 100% visible and interactive even when
+ * links and client logos remain 100% visible and interactive even when
  * WebGL is blocked, unavailable, still loading, or loses context.
  */
 export default function CommercialShowcaseStage({
@@ -74,7 +73,6 @@ export default function CommercialShowcaseStage({
   const s9Ref = useRef<HTMLElement | null>(null);
   const s10Ref = useRef<HTMLElement | null>(null);
   const s11Ref = useRef<HTMLElement | null>(null);
-  const s12Ref = useRef<HTMLElement | null>(null);
 
   // Portrait: slice (uniform scale, crop Y) so marquee glyphs stay square.
   useEffect(() => {
@@ -114,7 +112,6 @@ export default function CommercialShowcaseStage({
     let lastS9Interactive: boolean | null = null;
     let lastS10Interactive: boolean | null = null;
     let lastS11Interactive: boolean | null = null;
-    let lastS12Interactive: boolean | null = null;
 
     let marqueeOffset = 0;
     let phraseLen = 780;
@@ -148,7 +145,7 @@ export default function CommercialShowcaseStage({
     };
     window.addEventListener('resize', onResize);
 
-    for (const el of [s9Ref.current, s10Ref.current, s11Ref.current, s12Ref.current]) {
+    for (const el of [s9Ref.current, s10Ref.current, s11Ref.current]) {
       if (el && !el.hasAttribute('aria-hidden')) {
         el.setAttribute('aria-hidden', 'true');
       }
@@ -215,11 +212,6 @@ export default function CommercialShowcaseStage({
             s11Ref.current,
             { opacity: 0, translateYVh: 300, interactive: false },
             lastS11Interactive
-          );
-          lastS12Interactive = applyOverlaySection(
-            s12Ref.current,
-            { opacity: 0, translateYVh: 400, interactive: false },
-            lastS12Interactive
           );
         }
         return;
@@ -296,7 +288,6 @@ export default function CommercialShowcaseStage({
         lastS9Interactive = applyOverlaySection(s9Ref.current, sections.s9, lastS9Interactive);
         lastS10Interactive = applyOverlaySection(s10Ref.current, sections.s10, lastS10Interactive);
         lastS11Interactive = applyOverlaySection(s11Ref.current, sections.s11, lastS11Interactive);
-        lastS12Interactive = applyOverlaySection(s12Ref.current, sections.s12, lastS12Interactive);
       }
 
       const waveOnScreen = sections.waveOpacity > 0.01 && p >= 7.5;
@@ -541,16 +532,6 @@ export default function CommercialShowcaseStage({
               </svg>
               Enquire for Supply
             </a>
-            <a
-              className="b3d-copy-btn-outline b3d-cta"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onJumpToState(11);
-              }}
-            >
-              Write Enquiry
-            </a>
             <a className="b3d-copy-btn-outline b3d-cta" href={PLANT_PHONE_HREF}>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path
@@ -569,7 +550,7 @@ export default function CommercialShowcaseStage({
         id="house-of-bhumi"
         ref={s11Ref}
         className="b3d-overlay b3d-s11"
-        aria-label="House of Bhumi — Dharti Industries plant, heritage, and contact"
+        aria-label="House of Bhumi — Dharti Industries plant and heritage"
       >
         <div className="b3d-copy-block b3d-copy-left">
           <div className="b3d-kicker">House of Bhumi · Gondal</div>
@@ -625,17 +606,7 @@ export default function CommercialShowcaseStage({
             </address>
           </div>
           <div className="b3d-finale-actions b3d-house-actions">
-            <a
-              className="b3d-copy-btn b3d-cta"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onJumpToState(11);
-              }}
-            >
-              Enquiry Form
-            </a>
-            <a className="b3d-copy-btn-outline b3d-cta" href={PLANT_PHONE_HREF}>
+            <a className="b3d-copy-btn b3d-cta" href={PLANT_PHONE_HREF}>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path
                   fill="currentColor"
@@ -661,9 +632,6 @@ export default function CommercialShowcaseStage({
           </div>
         </div>
       </section>
-
-      {/* z 29: Stage 11 — Contact Form Finale (Independent of WebGL) */}
-      <ContactClientsStage ref={s12Ref} />
     </>
   );
 }

@@ -111,7 +111,7 @@ test('Stage 7 -> 8 right into Ribbon, 9 left over Wave, 10 parks for House of Bh
   assert.ok(p9.x < 0.32);
   assert.ok(p9.pitchDeg < 0);
 
-  // Stage 8 Discover === Stage 10 Contact bottle register (consistency principle)
+  // Stage 8 Discover === Stage 10 House of Bhumi bottle register (consistency principle)
   assert.equal(p8.x, p10.x);
   assert.equal(p8.y, p10.y);
   assert.equal(p8.h, p10.h);
@@ -120,18 +120,15 @@ test('Stage 7 -> 8 right into Ribbon, 9 left over Wave, 10 parks for House of Bh
   assert.ok(Math.abs(p8.h - p9.h) < 1e-6);
 });
 
-test('Sunlit spotlight tracks the bottle from center (7) -> down-right (8) -> left (9) -> house park (10) -> centered wash (11)', () => {
+test('Sunlit spotlight tracks the bottle from center (7) -> down-right (8) -> left (9) -> house park (10)', () => {
   const g7 = computeCobaltGlow(7);
   const g8 = computeCobaltGlow(8);
   const g9 = computeCobaltGlow(9);
   const g10 = computeCobaltGlow(10);
-  const g11 = computeCobaltGlow(11);
   assert.equal(g7.cxPct, 50);
   assert.ok(g8.cxPct >= 68 && g8.cyPct > g7.cyPct);
   assert.ok(g9.cxPct <= 30);
   assert.ok(g10.cxPct >= 70);
-  assert.equal(g11.cxPct, 50);
-  assert.ok(g11.wPct > g10.wPct);
 });
 
 test('Stages 8–10 scroll vertically by 100vh per step; only one section interactive at integer stops', () => {
@@ -215,26 +212,11 @@ test('Stages 8–10 scroll vertically by 100vh per step; only one section intera
   assert.equal(at10.waveTranslateYVh, park);
   assert.equal(at8.waveTranslateYVh, at10.waveTranslateYVh);
   assert.ok(at10.waveTranslateYVh > at10.s10.translateYVh);
-  assert.equal(at10.s12.opacity, 0);
-  assert.equal(at10.s12.translateYVh, 100);
 
-  // Stage 11: Contact Form & Clients — 3D bottle and wave have exited upward
-  const at11 = computeShowcaseSections(11, desk);
-  assert.equal(at11.s11.opacity, 0);
-  assert.equal(at11.s11.translateYVh, -100);
-  assert.equal(at11.s11.interactive, false);
-  assert.equal(at11.s12.opacity, 1);
-  assert.equal(at11.s12.translateYVh, 0);
-  assert.equal(at11.s12.interactive, true);
-  assert.equal(at11.contactOpacity, 1);
-  assert.equal(at11.waveOpacity, 0);
-
-  const handoff11 = computeBottleHandoff(11);
-  assert.equal(handoff11.opacity3D, 0);
-  assert.equal(handoff11.active3D, false);
-
-  const pose11 = computeBottle3DPose(11, false);
-  assert.ok(pose11.y < 0, '3D bottle exits cleanly above the viewport on Stage 11');
+  // Stage 10 closes the page, so the 3D bottle stays on screen
+  const handoff10 = computeBottleHandoff(10);
+  assert.equal(handoff10.opacity3D, 1);
+  assert.equal(handoff10.active3D, true);
 });
 
 test('Stage 9 wave rides up then clamps at the Stage 10 top park while section keeps rising', () => {
@@ -253,7 +235,7 @@ test('Stage 9 wave rides up then clamps at the Stage 10 top park while section k
   assert.equal(late.ribbonOpacity, 0);
   assert.equal(late.waveOpacity, 1);
 
-  // Stage 8 Discover uses the exact same top park as Stage 10 Contact
+  // Stage 8 Discover uses the exact same top park as Stage 10 House of Bhumi
   const at8 = computeShowcaseSections(8, desk);
   assert.equal(at8.waveTranslateYVh, park);
   assert.equal(at8.waveTranslateYVh, late.waveTranslateYVh);

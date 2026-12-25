@@ -20,8 +20,8 @@ import {
   type StageItemId,
 } from './assets';
 
-export const STATE_COUNT = 12;
-export const MAX_PROGRESS = STATE_COUNT - 1; // 11
+export const STATE_COUNT = 11;
+export const MAX_PROGRESS = STATE_COUNT - 1; // 10
 export const DHARTI_LOGO_ASPECT = 252 / 61; // 4.13114754 (exact 252x61 at 1920px wide)
 
 export function clamp(v: number, min: number, max: number): number {

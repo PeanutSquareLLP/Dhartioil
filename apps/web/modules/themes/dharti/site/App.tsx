@@ -83,7 +83,6 @@ const NAV_LINKS: ReadonlyArray<NavChapterItem> = [
   { label: 'PRODUCTS', targetState: 7, hash: '#products' },
   { label: 'DISCOVER', targetState: 8, hash: '#discover' },
   { label: 'SUPPLY', targetState: 9, hash: '#supply' },
-  { label: 'CONTACT', targetState: 11, hash: '#contact' },
 ];
 
 const HASH_TO_STATE: Record<string, number> = {
@@ -95,7 +94,6 @@ const HASH_TO_STATE: Record<string, number> = {
   '#discover': 8,
   '#supply': 9,
   '#house-of-bhumi': 10,
-  '#contact': 11,
 };
 
 function resolveStateFromHash(rawHash: string): number | null {
@@ -115,8 +113,7 @@ function resolveHashFromState(state: number): string {
 
 /** Map scroll progress → active chapter index (NN/g: always show where the user is). */
 function resolveActiveNavIndex(progress: number): number {
-  if (progress >= 9.6) return 6; // CONTACT (House of Bhumi -> Contact & Clients)
-  if (progress >= 8.5) return 5; // SUPPLY
+  if (progress >= 8.5) return 5; // SUPPLY (and House of Bhumi, which has no menu item)
   if (progress >= 7.5) return 4; // DISCOVER
   if (progress >= 6) return 3; // PRODUCTS
   if (progress >= 4) return 2; // BOTTLING
@@ -778,27 +775,12 @@ export default function App() {
       lenisRef.current = lenis;
     }
 
-    const isTargetInsideScrollableStage = (
-      target: EventTarget | null,
-      deltaY = 0
-    ): boolean => {
-      if (!(target instanceof Element)) return false;
-      const scroller = target.closest('.b3d-contact-scroll');
-      if (!scroller) return false;
-      const maxScroll = scroller.scrollHeight - scroller.clientHeight;
-      if (maxScroll <= 4) return false;
-      if (deltaY > 0) return scroller.scrollTop < maxScroll - 2;
-      if (deltaY < 0) return scroller.scrollTop > 2;
-      return true;
-    };
-
     const isFormControlTarget = (target: EventTarget | null): boolean =>
       target instanceof Element &&
       !!target.closest('input, textarea, select, [contenteditable="true"]');
 
     const onWheel = (e: WheelEvent) => {
       if (menuOpenRef.current) return;
-      if (isTargetInsideScrollableStage(e.target, e.deltaY)) return;
       if (Math.abs(e.deltaY) > 0.1) {
         direction = e.deltaY > 0 ? 1 : -1;
       }
@@ -817,13 +799,6 @@ export default function App() {
 
     const onTouchStart = (e: TouchEvent) => {
       if (menuOpenRef.current || isTouchOnChrome(e.target)) return;
-      if (isTargetInsideScrollableStage(e.target, 0)) {
-        const scroller =
-          e.target instanceof Element
-            ? e.target.closest('.b3d-contact-scroll')
-            : null;
-        if (scroller && scroller.scrollTop > 2) return;
-      }
       // Desktop web: leave Lenis wheel path alone — touch one-section snap is mobile-only
       if (!useMobileViewport) {
         inputMode = 'native';
@@ -1025,8 +1000,6 @@ export default function App() {
 
     const mount3DStage = () => {
       if (mounted3DRef.current) return;
-      // Direct Contact hash entry skips WebGL entirely
-      if (progressRef.current >= 10.65 && initialState >= 10.65) return;
       mounted3DRef.current = true;
       setMount3D(true);
     };
@@ -1047,16 +1020,14 @@ export default function App() {
         }
       }
       // Pre-fetch the 3D JS chunk quietly before mounting WebGL
-      if (!chunk3DPrefetched && targetP >= 2.2 && targetP < 10.65) {
+      if (!chunk3DPrefetched && targetP >= 2.2) {
         chunk3DPrefetched = true;
         void preloadBottle3DModule().catch(() => {});
       }
       // Mount with bottling warm (≥2.6) — never on the Purity(3)→Bottling(5) 4.2 beat.
-      // Contact deep-links (>=10.65) skip WebGL.
       if (
         !mounted3DRef.current &&
-        targetP >= STAGE3D_SCROLL_MOUNT_PROGRESS &&
-        targetP < 10.65
+        targetP >= STAGE3D_SCROLL_MOUNT_PROGRESS
       ) {
         mount3DStage();
       }
@@ -1068,7 +1039,7 @@ export default function App() {
     };
 
     // Products / Discover / Supply deep-link: prefetch label cache + chunk before mount
-    if (initialState >= 7 && initialState < 10.65) {
+    if (initialState >= 7) {
       void preloadBottleLabelPhoto();
       chunk3DPrefetched = true;
       void preloadBottle3DModule().catch(() => {});
@@ -1189,7 +1160,6 @@ export default function App() {
     // Quietly pre-warm Purity, Bottling/Products, label photo, and the 3D JS chunk during idle time
     // after initial reveal so scrolling through chapters never triggers a mid-scroll decode/download spike.
     const scheduleIdleWarmup = () => {
-      if (initialState >= 10.65) return;
       const runWarmup = () => {
         if (!purityLoaded) {
           purityLoaded = true;
@@ -1222,23 +1192,21 @@ export default function App() {
       }, 650);
 
       // Idle-mount WebGL after Stage 0 so Origin→Purity→Bottling never compiles mid-morph
-      if (initialState < 10.65) {
-        warm3DTimer = window.setTimeout(() => {
-          const requestIdle = (
-            window as Window & {
-              requestIdleCallback?: (
-                cb: () => void,
-                opts?: { timeout: number }
-              ) => number;
-            }
-          ).requestIdleCallback;
-          if (typeof requestIdle === 'function') {
-            warm3DIdleId = requestIdle(() => mount3DStage(), { timeout: 1800 });
-          } else {
-            mount3DStage();
+      warm3DTimer = window.setTimeout(() => {
+        const requestIdle = (
+          window as Window & {
+            requestIdleCallback?: (
+              cb: () => void,
+              opts?: { timeout: number }
+            ) => number;
           }
-        }, STAGE3D_IDLE_MOUNT_MS);
-      }
+        ).requestIdleCallback;
+        if (typeof requestIdle === 'function') {
+          warm3DIdleId = requestIdle(() => mount3DStage(), { timeout: 1800 });
+        } else {
+          mount3DStage();
+        }
+      }, STAGE3D_IDLE_MOUNT_MS);
     };
 
     const reveal = () => {
@@ -1272,7 +1240,7 @@ export default function App() {
     const failsafeTimer = window.setTimeout(reveal, PRELOADER_FAILSAFE_MS);
 
     if (initialState >= 7) {
-      // Direct hash entry to Products / Discover / Supply / Contact: reveal immediately without waiting on hero field
+      // Direct hash entry to Products / Discover / Supply: reveal immediately without waiting on hero field
       window.clearTimeout(failsafeTimer);
       reveal();
     } else {
@@ -1345,13 +1313,13 @@ export default function App() {
 
   return (
     <div className={isReady ? 'is-ready' : undefined}>
-      {/* Keyboard Skip Link straight to Supply & Contact */}
+      {/* Keyboard Skip Link straight to Supply */}
       <a
-        href="#contact"
+        href="#supply"
         className="el-skip-link"
-        onClick={(e) => handleNavClick(e, 11, '#contact')}
+        onClick={(e) => handleNavClick(e, 9, '#supply')}
       >
-        Skip to Contact &amp; Enquiry
+        Skip to Supply
       </a>
 
       {/* Minimal Dharti brand mark preloader until Stage 0 hero assets paint */}
@@ -1391,9 +1359,6 @@ export default function App() {
               </a>
             </li>
           ))}
-          <li>
-            <a href="/blog">BLOG</a>
-          </li>
         </ul>
 
         <div className="el-mobile-bar">
@@ -1462,15 +1427,6 @@ export default function App() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="/blog"
-                className="el-drawer-link"
-                tabIndex={menuOpen ? 0 : -1}
-              >
-                <span className="el-drawer-label">BLOG</span>
-              </a>
-            </li>
           </ul>
         </nav>
 
@@ -1786,7 +1742,7 @@ export default function App() {
           <span aria-hidden="true">→</span>
         </a>
 
-        {/* z 21..29: Stages 8–11 Commercial Chapters (Discover, Supply, House of Bhumi, Contact & Clients) — Always mounted, zero WebGL dependency */}
+        {/* z 21..29: Stages 8–10 Commercial Chapters (Discover, Supply, House of Bhumi) — Always mounted, zero WebGL dependency */}
         <CommercialShowcaseStage
           syncRef={commercialSyncRef}
           webglReadyRef={webglReadyRef}

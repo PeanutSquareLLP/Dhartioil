@@ -4,6 +4,7 @@ import NextAuth from "next-auth";
 import createMiddleware from "next-intl/middleware";
 
 import { sharedAuthConfig } from "./auth.config";
+import { cmsEnabled, isCmsPagePath, isPublicApiPath } from "./lib/cms-enabled";
 import { applySecurityHeaders, runSecurityGuard } from "./lib/security-guard";
 import { routing } from "./i18n/routing";
 
@@ -11,11 +12,36 @@ const { auth } = NextAuth(sharedAuthConfig);
 const intlMiddleware = createMiddleware(routing);
 
 export default async function middleware(request: NextRequest) {
+  // CMS off: no database reads, and admin, login, blog and CMS APIs do not exist.
+  if (!cmsEnabled) return routePublicOnly(request);
+
   // 0. Security plugin: blocks, rate limits and headers. Off unless enabled in admin.
   const guard = await runSecurityGuard(request);
   if (guard.block) return guard.block;
   const res = await routeRequest(request);
   return applySecurityHeaders(res, guard.settings, request);
+}
+
+function routePublicOnly(request: NextRequest): Response {
+  const { pathname } = request.nextUrl;
+
+  // Only the CMS uses server actions, and an action can be posted to any page.
+  if (request.headers.has("next-action")) return new NextResponse(null, { status: 404 });
+
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    return isPublicApiPath(pathname)
+      ? NextResponse.next()
+      : NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
+  if (pathname.startsWith("/uploads/career-cvs")) return new NextResponse(null, { status: 404 });
+
+  // Matches app/[locale]/[...rest], which renders the theme's 404 page with a 404 status.
+  if (isCmsPagePath(pathname)) {
+    return NextResponse.rewrite(new URL(`/${routing.defaultLocale}/closed/404`, request.url));
+  }
+
+  return intlMiddleware(request);
 }
 
 async function routeRequest(request: NextRequest): Promise<Response> {

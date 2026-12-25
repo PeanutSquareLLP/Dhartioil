@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
 
+import { cmsEnabled } from "@/lib/cms-enabled";
 import { getOgMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -29,6 +30,8 @@ import { getRequestOrigin, safeCallbackUrl } from "@/lib/safe-callback-url";
 import { loginFormAction } from "./actions";
 
 export default async function LoginPage(props: { searchParams: Promise<{ callbackUrl?: string; error?: string }> }) {
+  if (!cmsEnabled) notFound();
+
   const session = await auth();
   const searchParams = await props.searchParams;
   const callbackUrl = safeCallbackUrl(searchParams.callbackUrl, await getRequestOrigin());

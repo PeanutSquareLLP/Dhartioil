@@ -102,7 +102,7 @@ test('off-screen guarantee & wordmark clearance across all aspect ratios', () =>
     const stage7Geo = computeStage7GroundGeometry(frame);
     const states = buildStates(frame, dunes, foliage, nav.estimatedBottomPx, stage7Geo);
 
-    assert.equal(states.length, 12);
+    assert.equal(states.length, 11);
 
     // Before state 5, the 1L bottle must stay below the viewport
     for (let s = 0; s <= 4; s++) {

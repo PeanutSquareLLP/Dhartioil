@@ -9,7 +9,6 @@ import "./site/index.css";
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { DHARTI_ASSETS } from "./site/emberleaf/assets";
 import { PLANT_PHONE_HREF, WHATSAPP_PHONE } from "./site/emberleaf/enquiry";
 import {
@@ -30,8 +29,6 @@ const NAV_ITEMS = [
   { label: "PRODUCTS", href: "/#products" },
   { label: "DISCOVER", href: "/#discover" },
   { label: "SUPPLY", href: "/#supply" },
-  { label: "CONTACT", href: "/#contact" },
-  { label: "BLOG", href: "/blog" },
 ] as const;
 
 type HeaderMetrics = {
@@ -68,11 +65,9 @@ function measureHeaderMetrics(): HeaderMetrics {
 }
 
 export function DhartiEditorialHeader() {
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [metrics, setMetrics] = useState<HeaderMetrics | null>(null);
-  const isBlog = pathname === "/blog" || pathname?.startsWith("/blog/");
 
   useEffect(() => {
     const update = () => setMetrics(measureHeaderMetrics());
@@ -121,16 +116,11 @@ export function DhartiEditorialHeader() {
             fontSize: metrics ? `${metrics.linkSize}px` : "16px",
           }}
         >
-          {NAV_ITEMS.map((item) => {
-            const active = item.href === "/blog" && isBlog;
-            return (
-              <li key={item.label}>
-                <Link href={item.href} className={active ? "is-active" : undefined}>
-                  {item.label}
-                </Link>
-              </li>
-            );
-          })}
+          {NAV_ITEMS.map((item) => (
+            <li key={item.label}>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
         </ul>
 
         <div className="el-mobile-bar">
@@ -206,21 +196,18 @@ export function DhartiEditorialHeader() {
 
         <nav className="el-drawer-nav" aria-label="Chapters">
           <ul className="el-drawer-list">
-            {NAV_ITEMS.map((item) => {
-              const active = item.href === "/blog" && isBlog;
-              return (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className={`el-drawer-link${active ? " is-active" : ""}`}
-                    tabIndex={menuOpen ? 0 : -1}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <span className="el-drawer-label">{item.label}</span>
-                  </Link>
-                </li>
-              );
-            })}
+            {NAV_ITEMS.map((item) => (
+              <li key={item.label}>
+                <Link
+                  href={item.href}
+                  className="el-drawer-link"
+                  tabIndex={menuOpen ? 0 : -1}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="el-drawer-label">{item.label}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 

@@ -63,6 +63,7 @@ Minimum for local dev:
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | First admin user (used by seed) |
 | `NEXT_PUBLIC_APP_URL` | Public app URL (`http://localhost:3000` locally) |
 | `SITE_THEME` | Active theme (`"dharti"`) |
+| `CMS_ENABLED` | Set to `1` to use the admin, login, blog and CMS APIs. Off by default |
 
 See [Environment variables](#environment-variables) below for LLM, cron, email, and form settings.
 
@@ -160,7 +161,9 @@ External systems can create and update blog posts, upload media, set SEO fields,
 
 ### Overview
 
-Typical flow:
+**Public site only (default):** no database is needed. Leave `CMS_ENABLED` unset: `/admin`, `/login`, `/blog` and the CMS APIs return 404. On Vercel, use the Next.js preset with Root Directory `apps/web`.
+
+**With the CMS:** set `CMS_ENABLED=1` at build time, then:
 
 1. Provision MySQL and set `DATABASE_URL`.
 2. Set all required env vars (see above).
@@ -242,7 +245,7 @@ This is optional for local development.
 
 The active Dharti theme lives at `apps/web/modules/themes/dharti/` (`SITE_THEME="dharti"`):
 
-- **Home (`/`):** Scroll-driven 3D bottle showcase (`site/App.tsx`, `Bottle3DStage.tsx`, `CommercialShowcaseStage.tsx`, `ContactClientsStage.tsx`).
+- **Home (`/`):** Scroll-driven 3D bottle showcase (`site/App.tsx`, `Bottle3DStage.tsx`, `CommercialShowcaseStage.tsx`).
 - **Editorial Header & Footer:** `chrome-ui.tsx` (`DhartiEditorialHeader`, `DhartiEditorialFooter`) used on `/blog` and `/blog/[slug]`.
 - **Blog:** `pages/blog.tsx` and `pages/blog-post.tsx` (HTML sanitized with `sanitizeCmsHtml`, supports password-protected posts).
 - **404 Page:** `site/components/NotFoundPage.tsx` wired via `theme.ts` (`dhartiTheme.NotFound`).

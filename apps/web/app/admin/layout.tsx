@@ -1,7 +1,9 @@
 import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import { prisma } from "@repo/db";
 
 import { auth } from "@/auth";
+import { cmsEnabled } from "@/lib/cms-enabled";
 import {
   canViewAdminPath,
   getUserPermissionContext,
@@ -14,6 +16,8 @@ import { AdminShell } from "./admin-shell";
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  if (!cmsEnabled) notFound();
+
   const session = await auth();
 
   let userEmail = session?.user?.email ?? null;

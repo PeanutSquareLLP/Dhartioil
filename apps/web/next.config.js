@@ -77,6 +77,8 @@ const nextConfig = {
   poweredByHeader: false,
   env: {
     SITE_THEME: siteTheme,
+    // Admin, login, blog and CMS APIs. Off unless CMS_ENABLED=1 at build time (lib/cms-enabled.ts).
+    CMS_ENABLED: process.env.CMS_ENABLED === "1" ? "1" : "0",
   },
   // Typecheck runs first, in its own process, via the build script in package.json.
   // Next's in-build "Running TypeScript" step is skipped so it cannot start while the

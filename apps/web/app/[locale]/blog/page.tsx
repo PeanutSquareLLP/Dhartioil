@@ -1,9 +1,10 @@
 import * as dharti from "@/modules/themes/dharti/pages/blog";
+import { cmsEnabled } from "@/lib/cms-enabled";
 import { themePage } from "@/modules/themes/route";
 
 export const dynamic = "force-dynamic";
 
-const page = themePage({ dharti });
+const page = themePage(cmsEnabled ? { dharti } : {});
 
 export const generateMetadata = page.generateMetadata;
 export default page.Page;

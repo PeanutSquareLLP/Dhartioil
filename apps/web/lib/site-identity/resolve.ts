@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { cmsEnabled } from "@/lib/cms-enabled";
 import { siteBrand } from "@/modules/themes/site-brand";
 import type { ThemeBrand, ThemeImage } from "@/modules/themes/types";
 import { getSiteIdentity, type SiteIdentityRow } from "./settings";
@@ -35,6 +36,7 @@ export function resolveSiteBrandFromRow(
 
 /** Theme brand with Site Identity DB overrides applied. Safe when the table is missing. */
 export const getResolvedSiteBrand = cache(async function getResolvedSiteBrand(): Promise<ResolvedSiteBrand> {
+  if (!cmsEnabled) return resolveSiteBrandFromRow(null);
   try {
     const row = await getSiteIdentity();
     return resolveSiteBrandFromRow(row);

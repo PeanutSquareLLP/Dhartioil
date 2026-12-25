@@ -4,6 +4,7 @@ import { prisma, PublishStatus } from "@repo/db";
 import { normalizeSchemaToGraph, parseSchemaDocument, parseSeoDocument } from "@repo/seo-workbench";
 import { ContentViewTracker } from "@/components/tracking/content-view-tracker";
 import { safeJsonLdHtml, sanitizeCmsHtml } from "@/lib/sanitize-cms-html";
+import { cmsEnabled } from "@/lib/cms-enabled";
 import { getOgMetadata } from "@/lib/metadata";
 import { getResolvedSiteBrand } from "@/lib/site-identity/resolve";
 
@@ -14,6 +15,7 @@ interface PageProps {
 export const runtime = "nodejs";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  if (!cmsEnabled) return {};
   const { slug } = await params;
   const [customPage, brand] = await Promise.all([
     prisma.page.findFirst({
@@ -64,6 +66,8 @@ function pageJsonLd(schema: unknown): unknown | null {
 }
 
 export default async function DynamicSlugPage({ params }: PageProps) {
+  // These pages live in the CMS database.
+  if (!cmsEnabled) notFound();
   const { slug } = await params;
 
   const post = await prisma.post.findUnique({

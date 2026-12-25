@@ -44,7 +44,7 @@ function detectSoftwareWebGL(): boolean {
 
 /**
  * Pure Three.js WebGL bottle canvas layered over CommercialShowcaseStage.
- * Commercial copy, navigation, Supply, and Contact never depend on this component;
+ * Commercial copy, navigation, and Supply never depend on this component;
  * if WebGL fails to initialize or loses context, CommercialShowcaseStage falls back
  * seamlessly to a 2D bottle pack still.
  */

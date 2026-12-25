@@ -54,6 +54,8 @@ export default defineConfig({
   ],
   webServer: {
     command: "bun run dev",
+    // The e2e suite covers the admin, which is off by default.
+    env: { CMS_ENABLED: "1" },
     url: baseURL,
     reuseExistingServer: !isCi,
     timeout: 120_000,

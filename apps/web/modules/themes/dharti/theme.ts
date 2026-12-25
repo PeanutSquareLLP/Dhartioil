@@ -1,5 +1,6 @@
 import type { Metadata, MetadataRoute } from "next";
 import { prisma, PublishStatus } from "@repo/db";
+import { cmsEnabled } from "@/lib/cms-enabled";
 import type { SiteTheme } from "../types";
 import { dhartiBrand } from "./brand";
 import NotFoundPage from "./site/components/NotFoundPage";
@@ -31,8 +32,10 @@ export const dhartiTheme: SiteTheme = {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
     const entries: MetadataRoute.Sitemap = [
       { url: baseUrl, lastModified: new Date() },
-      { url: `${baseUrl}/blog`, lastModified: new Date() },
     ];
+    if (!cmsEnabled) return entries;
+
+    entries.push({ url: `${baseUrl}/blog`, lastModified: new Date() });
     try {
       const [posts, pages] = await Promise.all([
         prisma.post.findMany({
@@ -75,7 +78,7 @@ export const dhartiTheme: SiteTheme = {
       "Pure Saurashtra groundnut oil crafted in Gondal, Gujarat.",
       "",
       "- Home: /",
-      "- Blog: /blog",
+      ...(cmsEnabled ? ["- Blog: /blog"] : []),
     ].join("\n");
   },
 };

@@ -5,10 +5,8 @@ export const SHOWCASE_START_PROGRESS = 7;
 export const SHOWCASE_RIBBON_PROGRESS = 8;
 /** Wave / supply-formats close (Stage 9). */
 export const SHOWCASE_FINALE_PROGRESS = 9;
-/** House of Bhumi — heritage, proof, plant contact (Stage 10). */
+/** House of Bhumi — heritage, proof, plant address. Closing chapter (Stage 10). */
 export const SHOWCASE_HOUSE_PROGRESS = 10;
-/** Combined Contact Form & Clients closing chapter (Stage 11, no 3D bottle). */
-export const SHOWCASE_CONTACT_PROGRESS = 11;
 
 export interface Bottle3DPose {
   /** Horizontal viewport fraction (0..1) */
@@ -63,24 +61,21 @@ export interface ShowcaseSectionStates {
   s10: SectionVisibility;
   /** House of Bhumi heritage stage (Stage 10) */
   s11: SectionVisibility;
-  /** Combined Contact Form & Clients closing stage (Stage 11) */
-  s12: SectionVisibility;
   /**
    * Legacy Stage 8 ribbon SVG — kept at 0. Stages 8 & 10 share the wave band
-   * parked at the same top rest pose so Discover matches Contact.
+   * parked at the same top rest pose so Discover matches House of Bhumi.
    */
   ribbonOpacity: number;
   ribbonTranslateYVh: number;
   /**
    * One continuous alabaster band across Stages 8–10:
-   * Stage 8 parked top → descends to Stage 9 bottom → rises and parks for Stage 10 → exits upward into Stage 11.
+   * Stage 8 parked top → descends to Stage 9 bottom → rises and parks for Stage 10.
    */
   waveOpacity: number;
   waveTranslateYVh: number;
   /** vh offset for the shared Stage 8 / Stage 10 top rest pose (negative). */
   waveParkTranslateYVh: number;
   houseOpacity: number;
-  contactOpacity: number;
 }
 
 export interface ShowcaseViewport {
@@ -165,7 +160,7 @@ export function dampValue(
 const SHOWCASE_HERO_H = 0.69;
 const SHOWCASE_PORTRAIT_H = 0.36;
 
-/** Shared right-hero bottle for Stage 8 (Discover) and Stage 10 (Contact). */
+/** Shared right-hero bottle for Stage 8 (Discover) and Stage 10 (House of Bhumi). */
 const RIGHT_HERO_POSE: Bottle3DPose = {
   x: 0.72,
   y: 0.56,
@@ -185,11 +180,11 @@ const RIGHT_HERO_PORTRAIT: Bottle3DPose = {
 const DESKTOP_POSES: Record<7 | 8 | 9 | 10, Bottle3DPose> = {
   // Stage 7 fallback: center-plinth match (live DOM lock overrides when available)
   7: { x: 0.5, y: 0.618, h: 0.442, rollDeg: 0, pitchDeg: 0 },
-  // Stage 8 Discover: identical right-hero register to Stage 10 Contact
+  // Stage 8 Discover: identical right-hero register to Stage 10 House of Bhumi
   8: RIGHT_HERO_POSE,
   // Stage 9 wave: full bottle visible above the wave, not cropped at the heel
   9: { x: 0.27, y: 0.48, h: SHOWCASE_HERO_H, rollDeg: -11, pitchDeg: -11 },
-  // Stage 10 Contact: same bottle as Stage 8
+  // Stage 10 House of Bhumi: same bottle as Stage 8
   10: RIGHT_HERO_POSE,
 };
 
@@ -202,14 +197,12 @@ const PORTRAIT_POSES: Record<7 | 8 | 9 | 10, Bottle3DPose> = {
   10: RIGHT_HERO_PORTRAIT,
 };
 
-const GLOW_ANCHORS: Record<7 | 8 | 9 | 10 | 11, StageGlowState> = {
+const GLOW_ANCHORS: Record<7 | 8 | 9 | 10, StageGlowState> = {
   7: { wPct: 48, hPct: 60, cxPct: 50, cyPct: 56 },
   // Stage 8 & 10 share the same right-hero glow
   8: { wPct: 46, hPct: 64, cxPct: 72, cyPct: 60 },
   9: { wPct: 46, hPct: 62, cxPct: 28, cyPct: 52 },
   10: { wPct: 46, hPct: 64, cxPct: 72, cyPct: 60 },
-  // Stage 11 softens into an even sunlit wash behind the correspondence sheet & clients
-  11: { wPct: 76, hPct: 78, cxPct: 50, cyPct: 48 },
 };
 
 function lerpPose(a: Bottle3DPose, b: Bottle3DPose, k: number): Bottle3DPose {
@@ -266,18 +259,7 @@ export function computeBottle3DPose(
   const poses = isPort ? PORTRAIT_POSES : DESKTOP_POSES;
   const from7 = lockPose ?? poses[7];
   if (progress <= 7) return from7;
-  if (progress >= 10) {
-    // Stage 10 → 11: the 3D bottle bows out cleanly upward with House of Bhumi (never reused in Stage 11)
-    const u = clamp(progress - 10, 0, 1);
-    if (u <= 0) return poses[10];
-    const k = easeInOutCubic(u);
-    return {
-      ...poses[10],
-      y: lerp(poses[10].y, isPort ? -0.45 : -0.62, k),
-      rollDeg: lerp(poses[10].rollDeg, poses[10].rollDeg * 0.35, k),
-      pitchDeg: lerp(poses[10].pitchDeg, 0, k),
-    };
-  }
+  if (progress >= 10) return poses[10];
 
   // Stay locked under the 2D cutout for the entire peel — motion would expose the swap.
   if (progress < 7 + BOTTLE_HANDOFF_DURATION) {
@@ -338,19 +320,6 @@ export function computeBottleHandoff(progress: number): BottleHandoffState {
     };
   }
 
-  if (progress > SHOWCASE_HOUSE_PROGRESS) {
-    const exitU = clamp((progress - SHOWCASE_HOUSE_PROGRESS) / 0.72, 0, 1);
-    const fadeT = easeInOutCubic(clamp((exitU - 0.35) / 0.65, 0, 1));
-    const opacity3D = 1 - fadeT;
-    return {
-      opacity2D: 0,
-      opacity3D,
-      active3D: opacity3D > 0.002,
-      peel: 1,
-      underlay: false,
-    };
-  }
-
   const u = clamp((progress - 7) / BOTTLE_HANDOFF_DURATION, 0, 1);
   // Underlay: bring 3D to full presence while the photo still completely covers it.
   const underlayT = easeInOutCubic(clamp(u / 0.42, 0, 1));
@@ -371,10 +340,10 @@ export function computeBottleHandoff(progress: number): BottleHandoffState {
  */
 export function computeCobaltGlow(progress: number): StageGlowState {
   if (progress <= 7) return GLOW_ANCHORS[7];
-  if (progress >= 11) return GLOW_ANCHORS[11];
+  if (progress >= 10) return GLOW_ANCHORS[10];
 
-  const seg = Math.floor(progress) as 7 | 8 | 9 | 10;
-  const next = (seg + 1) as 8 | 9 | 10 | 11;
+  const seg = Math.floor(progress) as 7 | 8 | 9;
+  const next = (seg + 1) as 8 | 9 | 10;
   const k = remapButterlySegment(progress - seg);
   const a = GLOW_ANCHORS[seg];
   const b = GLOW_ANCHORS[next];
@@ -424,14 +393,14 @@ function verticalScrollSection(
  * Computes true 100vh vertical-scroll transforms and visibilities for:
  * - Stage 8: Left purity copy + shared top wave band (same park as Stage 10)
  * - Stage 9: Right supply copy + wave at bottom
- * - Stage 10: Left contact copy + wave back at the same top park
+ * - Stage 10: Left House of Bhumi copy + wave back at the same top park
  *
  * Wave band path:
  * - 7→8: rises with section 8 to the shared top park
  * - 8→9: exits UP with Stage 8, brief no-strip gap, then ease-in rise from below
  *   into Stage 9 bottom rest (bottle glide unchanged)
  * - 9→10: rises with the section, then clamps at the same top park (unchanged)
- * Legacy ribbon SVG stays hidden so Discover/Contact never mismatch.
+ * Legacy ribbon SVG stays hidden so Discover/House of Bhumi never mismatch.
  */
 export function computeShowcaseSections(
   progress: number,
@@ -439,8 +408,7 @@ export function computeShowcaseSections(
 ): ShowcaseSectionStates {
   const s9 = verticalScrollSection(progress, SHOWCASE_RIBBON_PROGRESS, false);
   const s10 = verticalScrollSection(progress, SHOWCASE_FINALE_PROGRESS, false);
-  const s11 = verticalScrollSection(progress, SHOWCASE_HOUSE_PROGRESS, false);
-  const s12 = verticalScrollSection(progress, SHOWCASE_CONTACT_PROGRESS, true);
+  const s11 = verticalScrollSection(progress, SHOWCASE_HOUSE_PROGRESS, true);
 
   const vw = viewport?.vw ?? 1440;
   const vh = viewport?.vh ?? 900;
@@ -474,27 +442,20 @@ export function computeShowcaseSections(
       // Fade in over the first beat of the rise; hold full for the rest.
       waveOpacity = easeInOutCubic(clamp(enterU / 0.22, 0, 1));
     }
-  } else if (progress <= SHOWCASE_HOUSE_PROGRESS) {
+  } else {
     // Stage 9 → 10: rise with the section, then clamp at the same top park.
     waveTranslateYVh = Math.max(s10.translateYVh, waveParkTranslateYVh);
-  } else {
-    // Stage 10 → 11: exit cleanly upward with Stage 10 so Contact & Clients opens on calm sunlit canvas.
-    const u = clamp(progress - SHOWCASE_HOUSE_PROGRESS, 0, 1);
-    waveTranslateYVh = waveParkTranslateYVh + s11.translateYVh;
-    waveOpacity = 1 - easeInOutCubic(clamp((u - 0.12) / 0.42, 0, 1));
   }
 
   return {
     s9,
     s10,
     s11,
-    s12,
     ribbonOpacity,
     ribbonTranslateYVh,
     waveOpacity,
     waveTranslateYVh,
     waveParkTranslateYVh,
     houseOpacity: s11.opacity,
-    contactOpacity: s12.opacity,
   };
 }
